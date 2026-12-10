@@ -1,0 +1,21 @@
+/* Block editor only: everything that animates in on the site is shown at once while editing. */
+.reveal, .lines .line > span, .img-reveal img, .rule-draw, .stagger [data-s], .lines-flow-sm,
+.draws .step-node, .draws .ring, .draws .step-riser, .draws .step-line, .draws .ring-link, .draws .step-copy, .draws .ring-copy {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+.mat::before { opacity: 0.8; transform: translate(22px, 22px); }
+.ab2-panel { display: block !important; position: static !important; }
+.ab2-stack .frame.ratio > img, .ab2-stack .frame.ratio > figure img { opacity: 1 !important; position: relative !important; }
+.ab2-stack .frame.ratio::before { display: none; }
+.plan.is-sticky { position: relative !important; top: auto !important; }
+.ara-newsletter-placeholder { border: 1px dashed var(--color-gold-line); padding: 1.5rem; border-radius: 12px; font-size: 0.95rem; }
+.ara-newsletter-placeholder p { margin-top: 0.5rem; color: var(--color-brown-soft); }
+/* the FAQ and the "binding" box are details blocks while editing */
+.wp-block-details { border-top: 1px solid var(--color-gold-line); padding: 1rem 0; }
+.wp-block-details summary { font-family: var(--font-display); font-size: 1.3rem; cursor: pointer; }
+.ara-bind summary { color: var(--color-burgundy); }
+/* the editor's own block outlines on the dark/transparent design blocks */
+.editor-styles-wrapper { background: var(--color-cream); }

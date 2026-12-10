@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "layout": { "contentSize": "1400px", "wideSize": "1400px" },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": true,
+      "customGradient": false,
+      "duotone": [],
+      "gradients": [],
+      "link": true,
+      "background": true,
+      "text": true
+    },
+    "spacing": { "blockGap": null, "margin": false, "padding": false, "units": ["px", "rem", "%", "vw"] },
+    "typography": {
+      "defaultFontSizes": false,
+      "customFontSize": true,
+      "fontStyle": true,
+      "fontWeight": true,
+      "letterSpacing": false,
+      "lineHeight": false,
+      "textTransform": true,
+      "dropCap": false,
+      "fontFamilies": [
+        { "slug": "manrope", "name": "Manrope (Text)", "fontFamily": "\"Manrope\", system-ui, sans-serif" },
+        { "slug": "bodoni", "name": "Bodoni Moda (Überschriften)", "fontFamily": "\"Bodoni Moda\", Georgia, serif" },
+        { "slug": "caviar", "name": "Caviar Dreams (Labels)", "fontFamily": "\"Caviar Dreams\", sans-serif" },
+        { "slug": "pinyon", "name": "Pinyon Script (Schrift)", "fontFamily": "\"Pinyon Script\", cursive" }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Klein", "size": "0.9rem" },
+        { "slug": "normal", "name": "Normal", "size": "1.06rem" },
+        { "slug": "large", "name": "Groß", "size": "1.4rem" },
+        { "slug": "x-large", "name": "Sehr groß", "size": "2.2rem" },
+        { "slug": "huge", "name": "Riesig", "size": "3rem" }
+      ]
+    }
+  },
+  "styles": {}
+}

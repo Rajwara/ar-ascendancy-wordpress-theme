@@ -1,0 +1,18 @@
+{
+  "name": "ar-ascendancy-wordpress-theme",
+  "private": true,
+  "description": "Build tools for the A.R. ASCENDANCY WordPress theme (the theme itself needs no build to run).",
+  "scripts": {
+    "build:css": "tailwindcss -i ar-ascendancy/src/theme.css -o ar-ascendancy/assets/css/theme.css --minify",
+    "watch:css": "tailwindcss -i ar-ascendancy/src/theme.css -o ar-ascendancy/assets/css/theme.css --watch",
+    "convert": "node tools/convert/convert.mjs",
+    "zip": "bash tools/zip.sh"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.13",
+    "tailwindcss": "4.1.13",
+    "htmlparser2": "^10.0.0",
+    "domutils": "^3.2.2",
+    "dom-serializer": "^2.0.0"
+  }
+}

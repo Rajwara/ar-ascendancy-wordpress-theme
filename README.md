@@ -1,0 +1,106 @@
+# A.R. ASCENDANCY – WordPress theme
+
+WordPress version of the A.R. ASCENDANCY website (Next.js prototype). The layout, animations and
+responsive behaviour match the prototype. Texts, images, colours and links can be edited in WordPress.
+German is the main language and English lives under `/en/`.
+
+The ready-to-upload theme is `dist/ar-ascendancy.zip` (build it with `npm install && npm run zip`).
+
+---
+
+## 1. Installation (about 10 minutes)
+
+Needs WordPress 6.5 or newer (tested on 7.2) and PHP 7.4 or newer.
+
+1. **Plugins → Add New**: install and activate these three free plugins:
+   - **Polylang** (languages)
+   - **Rank Math SEO** (search engines)
+   - **MC4WP: Mailchimp for WordPress** (newsletter)
+
+   Polylang and Rank Math each open a setup wizard. You can **skip both**: the next step configures everything.
+2. **Appearance → Themes → Add New → Upload Theme**: upload `ar-ascendancy.zip`, then click **Activate**.
+3. **Appearance → A.R. Setup**: click **Setup ausführen**. This creates:
+   - the languages German (default, no prefix) and English (`/en/`)
+   - all pages in both languages, linked as translations
+   - the first blog article in DE and EN
+   - all 16 images in the Media Library, with alt texts
+   - the main menu and the legal menu for each language
+   - Rank Math titles and descriptions, the front page, the blog page and the permalinks
+4. Open the website. Done.
+
+Running the setup again only adds what is missing. Tick **Überschreiben** only if you want to reset the
+pages to the original design content; any edits to those pages are lost.
+
+| Page | German | English |
+|---|---|---|
+| Home | `/` | `/en/` |
+| 1:1 offer | `/angebot/` | `/en/offers/` |
+| About | `/about/` | `/en/about-me/` |
+| Blog | `/blog/` | `/en/articles/` |
+| Article | `/blog/<slug>/` | `/en/blog/<slug>/` |
+| Legal notice | `/impressum/` | `/en/legal-notice/` |
+| Privacy | `/datenschutz/` | `/en/privacy-policy/` |
+
+The free version of Polylang needs a different slug for each language, so a few English URLs differ from
+the prototype (`/en/about-me/`, `/en/articles/`).
+
+## 2. After installation
+
+- **Newsletter (Mailchimp)**:
+  1. Go to **MC4WP → Mailchimp** and paste the Mailchimp API key.
+  2. Go to **Appearance → Customize → A.R. ASCENDANCY → Newsletter** and pick the audience. If there is only one audience, it is used automatically.
+
+  Sign-ups use double opt-in. They are tagged `website-de` or `website-en` and get the first name (FNAME) and language. Until Mailchimp is connected, the form shows "Die Anmeldung wird mit dem Launch der Website freigeschaltet."
+- **Calendly**: all "Kostenfreies Erstgespräch" buttons use one link: **Customize → A.R. ASCENDANCY → Links**. It is currently a placeholder; paste the real Calendly link there. LinkedIn, YouTube and the e-mail address are in the same section.
+- **Before launch**: under **Settings → Reading**, keep "Discourage search engines" on while testing and turn it off at launch. Fill in the marked "Folgt" placeholders in the Datenschutz page.
+
+## 3. Editing guide (for Alina)
+
+| What | Where |
+|---|---|
+| Page texts and images | **Pages** → open the page → click the text or image and change it. Use **Replace** on an image to pick a new photo. |
+| English version of a page | Pages list → the EN column (pencil icon), or the language box in the editor sidebar |
+| Brand colours | **Appearance → Customize → A.R. ASCENDANCY → Farben**. Changes apply to the whole site. |
+| Header and footer texts, slogan, newsletter texts | **Customize → A.R. ASCENDANCY → Texte**, for each language |
+| Menus | **Appearance → Menus** (Hauptmenü, Rechtliches, Main menu, Legal) |
+| New blog article | **Posts → Add New**: title, text and a **featured image** (shown at the top and in the overview). The excerpt is used as the teaser. Then click "+" in the language box to write the English version. |
+| SEO title and description | Rank Math box below the editor |
+| Favicon | **Customize → Site Identity → Site Icon** |
+
+Tips:
+- Editing text inside existing blocks is safe. The design is built from normal WordPress blocks with extra
+  design settings, so you can also duplicate, move or delete blocks.
+- Animations are switched off in the editor so every element is visible. They run on the live site.
+- The page template "Design – volle Breite" is for the design pages. A new page without it gets a simple text layout, like Impressum.
+
+## 4. For developers
+
+```
+ar-ascendancy/            the theme (this folder is what gets zipped)
+  functions.php           loads inc/*
+  inc/setup.php           theme supports, assets, front-end CSS clean-up
+  inc/blocks.php          render filter: turns block output back into the prototype markup
+  inc/template.php        menus, language switch, page lookup helpers
+  inc/i18n.php            DE/EN interface texts (some editable in the Customizer)
+  inc/customizer.php      colours, links, texts
+  inc/newsletter.php      newsletter form + Mailchimp (MC4WP) AJAX handler
+  inc/importer.php        A.R. Setup page and `wp ara setup [--overwrite]`
+  header.php footer.php page.php single.php home.php 404.php
+  assets/js/theme.js      all animations and interactions (no dependencies)
+  assets/js/editor.js     registers the extra "ara" block attribute in the editor
+  src/theme.css           Tailwind source (prototype globals.css + WordPress additions)
+  assets/css/theme.css    compiled CSS (commit after `npm run build:css`)
+  content/                page/post content in block markup + images, used by the importer
+tools/convert/convert.mjs converts rendered prototype HTML into content/*.html
+tools/zip.sh              builds CSS and dist/ar-ascendancy.zip
+```
+
+- Uses Tailwind 4: after adding new utility classes in PHP or content, run `npm run build:css`. Classes typed in the editor's "Additional CSS class" field only work if they already exist in the compiled CSS.
+- On the front end, WordPress's own block CSS is removed. The theme renders the exact prototype markup, and
+  core's unlayered rules would otherwise override the layered Tailwind styles. Colour and font-size preset
+  classes are kept.
+- Each block can carry an `ara` attribute (`tag`, `attrs`, `arrow`). The render filter uses it to output the
+  original element, for example a `<span>` instead of a `<p>`, plus `style` and `data-*` attributes, without
+  breaking block validation.
+- The prototype's internal pages (/typografie, /zugang, /bilder, /about-v2) and the access-key gate were
+  left out on purpose.
