@@ -299,7 +299,32 @@
     });
   }
 
+  /* ───── Edited texts: a line that no longer fits wraps instead of being cut off ─────
+     Design lines are nowrap (some fit their column to the pixel). Only a line that is
+     clearly too long, i.e. after an edit in WordPress, is allowed to wrap. */
+  function fitLines() {
+    var sel = ".lines .line, .about-h1 > span, .ab2-byline > span, .pill-note.is-two > span, .about-say.is-pair > span";
+    var els = $$(sel);
+    if (!els.length) return;
+    function fit() {
+      els.forEach(function (el) {
+        el.style.whiteSpace = "";
+        var cs = getComputedStyle(el);
+        if (cs.whiteSpace !== "nowrap") return;
+        var over = cs.display === "inline"
+          ? el.getBoundingClientRect().width - el.parentElement.clientWidth
+          : el.scrollWidth - el.clientWidth;
+        if (over > 4) el.style.whiteSpace = "normal";
+      });
+    }
+    fit();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+    var t;
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 120); });
+  }
+
   function init() {
+    fitLines();
     header();
     reveal();
     stagger();

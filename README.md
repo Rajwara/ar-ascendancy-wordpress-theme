@@ -68,6 +68,10 @@ the prototype (`/en/about-me/`, `/en/articles/`).
 | Favicon | **Customize → Site Identity → Site Icon** |
 
 Tips:
+- **Line breaks in headings: Shift+Enter.** The big headings are shown line by line, with each line
+  sliding in. Each Shift+Enter line becomes one animated line on the site. Plain Enter would start a new
+  block instead. The gold separator "•" is just typed as a normal character. If a line ends up too long
+  for the column, it wraps instead of being cut off.
 - Editing text inside existing blocks is safe. The design is built from normal WordPress blocks with extra
   design settings, so you can also duplicate, move or delete blocks.
 - Animations are switched off in the editor so every element is visible. They run on the live site.
@@ -99,6 +103,11 @@ tools/zip.sh              builds CSS and dist/ar-ascendancy.zip
 - On the front end, WordPress's own block CSS is removed. The theme renders the exact prototype markup, and
   core's unlayered rules would otherwise override the layered Tailwind styles. Colour and font-size preset
   classes are kept.
+- Design texts whose lines are wrapper spans (`.lines` headings, `.about-h1`, `.ab2-byline`, …) are stored as
+  plain text with `<br>` and rebuilt on output (`ara_text_structure()` in `inc/blocks.php`, and the same
+  list in `tools/convert/simplify.mjs`). Older content that still holds the spans is read the same way. In
+  `theme.js`, `fitLines()` lets a nowrap line wrap only when it is clearly too long, which only happens
+  after an edit.
 - Each block can carry an `ara` attribute (`tag`, `attrs`, `arrow`). The render filter uses it to output the
   original element, for example a `<span>` instead of a `<p>`, plus `style` and `data-*` attributes, without
   breaking block validation.

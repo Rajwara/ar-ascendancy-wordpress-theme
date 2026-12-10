@@ -6,7 +6,8 @@
     "build:css": "tailwindcss -i ar-ascendancy/src/theme.css -o ar-ascendancy/assets/css/theme.css --minify",
     "watch:css": "tailwindcss -i ar-ascendancy/src/theme.css -o ar-ascendancy/assets/css/theme.css --watch",
     "convert": "node tools/convert/convert.mjs",
-    "zip": "bash tools/zip.sh"
+    "zip": "bash tools/zip.sh",
+    "simplify": "node tools/convert/simplify.mjs ar-ascendancy/content"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.13",

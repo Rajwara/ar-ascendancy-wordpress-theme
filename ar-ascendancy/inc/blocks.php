@@ -115,6 +115,9 @@ function ara_render_block( $html, $block ) {
 			return trim( ara_inner( $html ) );
 		}
 	}
+	if ( ( 'core/paragraph' === $name || 'core/heading' === $name ) && $cls ) {
+		$html = ara_text_structure( $html, $cls );
+	}
 	// any other block that belongs to the design: design markup, no WordPress wrapper classes
 	if ( ( $ara || $cls || in_array( $name, array( 'core/group', 'core/paragraph', 'core/heading', 'core/list' ), true ) ) && '' !== trim( $html ) && 'core/html' !== $name ) {
 		$html = ara_apply_attrs( trim( $html ), $ara['attrs'] ?? array() );
@@ -274,3 +277,134 @@ add_filter(
 	1000,
 	2
 );
+
+
+/*
+ * Line structure of design texts.
+ *
+ * In the editor these texts are plain: a line break is Shift+Enter (<br>) and the
+ * gold separator is a plain "•". Here the design markup is rebuilt from that:
+ * each line gets its wrapper span (masked line animation, nowrap lines …) and
+ * each "•" its gold span. Older content that still holds the wrapper spans is
+ * read the same way, so a half-edited structure cannot break the layout.
+ */
+
+/** Classes whose lines are wrapped: "class [class …]" (all required) => array( open, close, separator ). */
+function ara_line_classes() {
+	return array(
+		'lines'           => array( '<span class="line "><span>', '</span></span>', '' ),
+		'about-h1'        => array( '<span>', '</span>', ' ' ),
+		'ab2-byline'      => array( '<span>', '</span>', '' ),
+		'pill-note is-two' => array( '<span>', '</span>', ' ' ),
+		'gold-line-title' => array( '<span>', '</span>', '' ),
+		'mr-flow'         => array( '<span>', '</span>', '' ),
+		'about-say is-pair' => array( '<span>', '</span>', ' ' ),
+	);
+}
+
+function ara_text_structure( $html, $cls ) {
+	$classes = preg_split( '/\s+/', trim( $cls ) );
+	$rule    = null;
+	foreach ( ara_line_classes() as $c => $r ) {
+		if ( ! array_diff( explode( ' ', $c ), $classes ) ) {
+			$rule = $r;
+			break;
+		}
+	}
+	if ( false !== strpos( $html, '•' ) && false === strpos( $html, 'text-gold-line">•' ) ) {
+		$html = str_replace( '•', '<span class="mx-1 text-gold-line">•</span>', $html );
+	}
+	if ( ! $rule ) {
+		return $html;
+	}
+	$html  = trim( $html );
+	$inner = ara_inner( $html );
+	$open  = substr( $html, 0, strpos( $html, '>' ) + 1 );
+	$close = substr( $html, strrpos( $html, '</' ) );
+	$lines = ara_split_lines( $inner );
+	if ( ! $lines ) {
+		return $html;
+	}
+	$out = array();
+	foreach ( $lines as $line ) {
+		if ( null !== $line['wrap'] && '<span>' === $rule[0] ) {
+			$out[] = $line['wrap'] . $line['html'] . '</span>'; // keeps e.g. <span lang="en">
+		} else {
+			$out[] = $rule[0] . $line['html'] . $rule[1];
+		}
+	}
+	return $open . implode( $rule[2], $out ) . $close;
+}
+
+/**
+ * Split inline HTML into lines: at <br>, and around old wrapper spans
+ * (span.line, span.block, or a plain/lang-only span at the top level).
+ * Returns list of array( 'html' => inner HTML, 'wrap' => original span open tag or null ).
+ */
+function ara_split_lines( $inner ) {
+	if ( ! class_exists( 'DOMDocument' ) ) {
+		return array_map(
+			function ( $l ) {
+				return array( 'html' => trim( $l ), 'wrap' => null );
+			},
+			array_filter( preg_split( '/<br\s*\/?>/i', $inner ), 'strlen' )
+		);
+	}
+	$doc  = new DOMDocument();
+	$prev = libxml_use_internal_errors( true );
+	$doc->loadHTML( '<?xml encoding="utf-8"?><div id="ara-root">' . $inner . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $prev );
+	$root = $doc->getElementById( 'ara-root' );
+	if ( ! $root ) {
+		return array();
+	}
+	$lines = array();
+	$cur   = '';
+	$flush = function () use ( &$lines, &$cur ) {
+		$t = trim( preg_replace( '/^(\s|&nbsp;)+|(\s|&nbsp;)+$/u', '', $cur ) );
+		if ( '' !== $t ) {
+			$lines[] = array( 'html' => $t, 'wrap' => null );
+		}
+		$cur = '';
+	};
+	foreach ( iterator_to_array( $root->childNodes ) as $node ) {
+		if ( XML_ELEMENT_NODE === $node->nodeType && 'br' === strtolower( $node->nodeName ) ) {
+			$flush();
+			continue;
+		}
+		if ( XML_ELEMENT_NODE === $node->nodeType && 'span' === strtolower( $node->nodeName ) ) {
+			$class  = trim( $node->getAttribute( 'class' ) );
+			$lang   = $node->getAttribute( 'lang' );
+			$others = 0;
+			foreach ( $node->attributes as $a ) {
+				if ( ! in_array( $a->name, array( 'class', 'lang' ), true ) ) {
+					++$others;
+				}
+			}
+			$is_line = preg_match( '/(^|\s)(line|block)(\s|$)/', $class );
+			if ( ! $others && ( $is_line || '' === $class ) ) {
+				$flush();
+				$content = $node;
+				// span.line > span: the inner plain span is part of the old wrapper
+				if ( $is_line && 1 === $node->childNodes->length && 'span' === strtolower( (string) $node->firstChild->nodeName ) && ! $node->firstChild->hasAttributes() ) {
+					$content = $node->firstChild;
+				}
+				$html = '';
+				foreach ( $content->childNodes as $c ) {
+					$html .= $doc->saveHTML( $c );
+				}
+				foreach ( ara_split_lines( $html ) as $l ) {
+					if ( ! $is_line && $lang ) {
+						$l['wrap'] = '<span lang="' . esc_attr( $lang ) . '">';
+					}
+					$lines[] = $l;
+				}
+				continue;
+			}
+		}
+		$cur .= $doc->saveHTML( $node );
+	}
+	$flush();
+	return $lines;
+}
