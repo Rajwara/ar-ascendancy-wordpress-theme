@@ -1,0 +1,17 @@
+{
+ "home-hero.jpg": "(min-width: 1400px) 510px, (min-width: 1024px) 37vw, (min-width: 768px) 47vw, 97vw",
+ "home-haltung.jpg": "100vw",
+ "home-story.jpg": "(min-width: 1400px) 410px, (min-width: 1024px) 30vw, (min-width: 768px) 40vw, 98vw",
+ "home-speaking.jpg": "(min-width: 1400px) 490px, (min-width: 1024px) 39vw, (min-width: 768px) 40vw, 98vw",
+ "home-cta.jpg": "(min-width: 1400px) 1410px, (min-width: 1024px) 95vw, (min-width: 768px) 96vw, 98vw",
+ "offer-hero.jpg": "(min-width: 1400px) 470px, (min-width: 1024px) 34vw, (min-width: 768px) 36vw, 90vw",
+ "offer-pain.jpg": "100vw",
+ "offer-quote.jpg": "(min-width: 1400px) 400px, (min-width: 1024px) 30vw, (min-width: 768px) 31vw, 90vw",
+ "offer-frame.jpg": "(min-width: 1400px) 520px, (min-width: 1024px) 39vw, (min-width: 768px) 84vw, 88vw",
+ "offer-ground.jpg": "100vw",
+ "offer-story.jpg": "(min-width: 1400px) 500px, (min-width: 768px) 37vw, 90vw",
+ "about-2023.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
+ "about-2025.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
+ "about-2026.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
+ "about-heute.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw"
+}

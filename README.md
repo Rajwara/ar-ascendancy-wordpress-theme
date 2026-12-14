@@ -115,13 +115,22 @@ ar-ascendancy/            the theme (this folder is what gets zipped)
   inc/importer.php        A.R. Setup page and `wp ara setup [--overwrite]`
   header.php footer.php page.php single.php home.php 404.php
   assets/js/theme.js      all animations and interactions (no dependencies)
+  assets/js/theme.min.js  minified copy that the site loads (`npm run build:js`; the source is used if it is newer)
   assets/js/editor.js     registers the extra "ara" block attribute in the editor
   src/theme.css           Tailwind source (prototype globals.css + WordPress additions)
   assets/css/theme.css    compiled CSS (commit after `npm run build:css`)
   content/                page/post content in block markup + images, used by the importer
+  content/image-sizes.json  how wide each design photo is shown (the `sizes` hint for srcset)
 tools/convert/convert.mjs converts rendered prototype HTML into content/*.html
-tools/zip.sh              builds CSS and dist/ar-ascendancy.zip
+tools/sizes/build.mjs     builds content/image-sizes.json from measured photo widths
+tools/zip.sh              builds CSS + minified JS and dist/ar-ascendancy.zip (src/ is left out)
 ```
+
+- Page weight: fonts are WOFF2 (all characters kept), logos are sized to 3× their largest display size, and
+  design photos get exact `sizes` hints, so phones and desktops download only the photo size they show.
+  After a layout change that alters photo widths, measure the displayed width of each design photo at several
+  viewport widths (`{"photo.jpg": {"390": 348, "1440": 498, …}}`) and run
+  `npm run sizes -- measure.json ar-ascendancy/content/image-sizes.json`.
 
 - Uses Tailwind 4: after adding new utility classes in PHP or content, run `npm run build:css`. Classes typed in the editor's "Additional CSS class" field only work if they already exist in the compiled CSS.
 - On the front end, WordPress's own block CSS is removed. The theme renders the exact prototype markup, and

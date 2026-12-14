@@ -10,6 +10,7 @@ add_action(
 	function () {
 		load_theme_textdomain( 'ar-ascendancy', ARA_DIR . '/languages' );
 		add_theme_support( 'title-tag' );
+		add_theme_support( 'automatic-feed-links' );
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 		add_theme_support( 'responsive-embeds' );
@@ -31,10 +32,13 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$css = ARA_DIR . '/assets/css/theme.css';
-		$js  = ARA_DIR . '/assets/js/theme.js';
+		// the minified copy (built by npm run build:js / tools/zip.sh), unless it is older than the source
+		$src = ARA_DIR . '/assets/js/theme.js';
+		$min = ARA_DIR . '/assets/js/theme.min.js';
+		$js  = file_exists( $min ) && filemtime( $min ) >= filemtime( $src ) ? $min : $src;
 		wp_enqueue_style( 'ara-theme', ARA_URI . '/assets/css/theme.css', array(), ARA_VERSION . '.' . ( file_exists( $css ) ? filemtime( $css ) : 0 ) );
 		wp_add_inline_style( 'ara-theme', ara_brand_css() );
-		wp_enqueue_script( 'ara-theme', ARA_URI . '/assets/js/theme.js', array(), ARA_VERSION . '.' . ( file_exists( $js ) ? filemtime( $js ) : 0 ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'ara-theme', ARA_URI . '/assets/js/' . basename( $js ), array(), ARA_VERSION . '.' . ( file_exists( $js ) ? filemtime( $js ) : 0 ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_localize_script(
 			'ara-theme',
 			'ARA',
@@ -54,8 +58,8 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		foreach ( array( 'Manrope.ttf', 'BodoniModa.ttf' ) as $font ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/ttf" crossorigin>' . "\n", esc_url( ARA_URI . '/assets/fonts/' . $font ) );
+		foreach ( array( 'Manrope.woff2', 'BodoniModa.woff2' ) as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( ARA_URI . '/assets/fonts/' . $font ) );
 		}
 		if ( ! has_site_icon() ) {
 			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( ARA_URI . '/assets/images/logo/monogram.svg' ) );
@@ -166,4 +170,27 @@ add_action(
 		}
 	},
 	1
+);
+
+/*
+ * Design photos: how wide each one is really shown (content/image-sizes.json, measured from the layout),
+ * so the browser loads the smallest sharp file from srcset instead of one as wide as the screen.
+ * Photos uploaded later keep WordPress's own value.
+ */
+add_filter(
+	'wp_calculate_image_sizes',
+	function ( $sizes, $size, $src, $meta, $attachment_id ) {
+		static $map = null;
+		if ( null === $map ) {
+			$file = ARA_DIR . '/content/image-sizes.json';
+			$map  = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
+		if ( ! $attachment_id || ! $map ) {
+			return $sizes;
+		}
+		$key = preg_replace( '/#.*$/', '', (string) get_post_meta( $attachment_id, '_ara_source', true ) );
+		return $key && isset( $map[ $key ] ) ? $map[ $key ] : $sizes;
+	},
+	10,
+	5
 );

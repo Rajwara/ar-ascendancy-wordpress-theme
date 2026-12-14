@@ -21,6 +21,8 @@ while ( have_posts() ) :
 		?></div></div><?php
 	endif;
 	?><div class="post mx-auto max-w-[760px] px-6 pb-20 pt-12 md:px-8 md:pb-28 md:pt-16" data-cap="2"><div class="post-body"><?php the_content(); ?></div><?php
+	// an article split into pages with the "Page break" block
+	wp_link_pages( array( 'before' => '<nav class="ara-pagination mt-14 flex flex-wrap items-center gap-6">', 'after' => '</nav>', 'link_before' => '<span class="page-numbers">', 'link_after' => '</span>' ) );
 	if ( $ara_blog ) :
 		?><a href="<?php echo esc_url( $ara_blog ); ?>" class="textlink mt-14"><?php echo esc_html( ara_t( 'all_posts' ) ); ?><?php echo ara_arrow(); // phpcs:ignore ?></a><?php
 	endif;
