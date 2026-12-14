@@ -79,6 +79,20 @@ Tips:
 - Animations are switched off in the editor so every element is visible. They run on the live site.
 - The page template "Design – volle Breite" is for the design pages. A new page without it gets a simple text layout, like Impressum.
 
+Writing blog articles:
+- The editor shows the article as it will look on the site: centred column, title, headings and lists.
+- **Heading (H2)** gets the large Bodoni initial letter of the design. Use **H3** for a smaller subheading without it.
+- Paragraphs, lists, quotes, pull quotes, images with captions, galleries, columns, tables, buttons,
+  separators, left/right aligned images and YouTube embeds are all styled. Other blocks show in a plain layout.
+- **Featured image** (sidebar → Post): shown at the top of the article and in the overview. Without one,
+  the overview shows the monogram instead.
+- **Excerpt** (sidebar → Post): the teaser in the overview. If left empty, the first sentences are used.
+- **English version:** in **Posts**, click the **+** in the EN column of the article (or the "+" in the
+  language box in the editor). This links the two versions, so the DE/EN switch on the article jumps to the
+  translation. The featured image is copied over. An English post created via "Add New" on its own is
+  not linked.
+- The overview shows 10 articles per page (Settings → Reading), then page numbers appear.
+
 ## 4. For developers
 
 ```

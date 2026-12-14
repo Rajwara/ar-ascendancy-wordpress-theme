@@ -1,0 +1,29 @@
+/* Block editor, blog posts only: the article column as on the site (single.php: .post .post-body, 760px) */
+.editor-styles-wrapper { padding: 3rem 1.5rem 6rem; }
+.editor-styles-wrapper .editor-post-title,
+.editor-styles-wrapper .is-root-container { max-width: 712px; margin-inline: auto; }
+.editor-styles-wrapper .editor-post-title {
+  font-family: var(--font-display); font-weight: 400; font-size: 2.4rem; line-height: 1.1;
+  text-align: center; color: var(--color-brown); margin-bottom: 3rem;
+}
+@media (min-width: 768px) { .editor-styles-wrapper .editor-post-title { font-size: 3.1rem; } }
+.editor-styles-wrapper .is-root-container { font-family: var(--font-sans); color: var(--color-brown); }
+.editor-styles-wrapper .is-root-container > p,
+.editor-styles-wrapper .is-root-container .wp-block-column > p { font-size: 1.06rem; line-height: 1.85; margin-top: 1.35rem; }
+.editor-styles-wrapper .is-root-container > h2 {
+  font-family: var(--font-sans); font-weight: 600; font-size: 1.62rem; line-height: 1.3; margin-top: 4.25rem;
+}
+.editor-styles-wrapper .is-root-container > h2::first-letter {
+  font-family: var(--font-display); font-weight: 700; font-variation-settings: "opsz" 96; font-size: 3.1em; line-height: 0.9; margin-right: 0.06em;
+}
+.editor-styles-wrapper .is-root-container > h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.3; margin-top: 2.6rem; }
+.editor-styles-wrapper .is-root-container > ul { margin-top: 1.1rem; padding-left: 0; list-style: none; display: grid; gap: 0.7rem; }
+.editor-styles-wrapper .is-root-container > ul > li { position: relative; padding-left: 2rem; font-size: 1.06rem; line-height: 1.75; }
+.editor-styles-wrapper .is-root-container > ul > li::before { content: ""; position: absolute; left: 0; top: 0.875em; width: 16px; height: 1px; background: var(--color-gold); }
+.editor-styles-wrapper .is-root-container > ol { margin-top: 1.1rem; padding-left: 1.4rem; list-style: decimal; display: grid; gap: 0.7rem; }
+.editor-styles-wrapper .is-root-container > ol > li { padding-left: 0.4rem; font-size: 1.06rem; line-height: 1.75; }
+.editor-styles-wrapper .is-root-container a { color: var(--color-burgundy); text-decoration: underline; text-decoration-color: var(--color-gold-line); }
+.editor-styles-wrapper .is-root-container > blockquote { margin-top: 2rem; padding-left: 1.5rem; border-left: 1px solid var(--color-gold); font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.5; }
+.editor-styles-wrapper .is-root-container > figure { margin-top: 2.2rem; }
+.editor-styles-wrapper .is-root-container figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--color-brown-soft); }
+.editor-styles-wrapper .is-root-container > hr { margin: 3rem auto 0; width: 64px; border: 0; border-top: 1px solid var(--color-gold-line); }

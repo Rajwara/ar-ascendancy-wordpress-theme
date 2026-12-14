@@ -74,6 +74,11 @@ add_action(
 		}
 		wp_enqueue_style( 'ara-theme-editor', ARA_URI . '/assets/css/theme.css', array(), ARA_VERSION . '.' . filemtime( ARA_DIR . '/assets/css/theme.css' ) );
 		wp_add_inline_style( 'ara-theme-editor', ara_brand_css() . "\n" . file_get_contents( ARA_DIR . '/assets/css/editor.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		// Blog posts: the article column, headings and lists as on the published post.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'post' === $screen->post_type ) {
+			wp_add_inline_style( 'ara-theme-editor', file_get_contents( ARA_DIR . '/assets/css/editor-post.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
 	}
 );
 add_action(

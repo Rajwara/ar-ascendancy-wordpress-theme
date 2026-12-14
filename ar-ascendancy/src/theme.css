@@ -2333,3 +2333,66 @@ main[lang="de"] .legal h2 { hyphens: auto; }
 /* Language switch: a larger, invisible tap area around DE / EN (the letters themselves stay as designed) */
 .ara-lang-link { position: relative; }
 .ara-lang-link::after { content: ""; position: absolute; inset: -13px -12px; }
+
+/* blog article: the other blocks an editor may add (core block CSS is not loaded on the front end) */
+.post-body hr { margin: 3rem auto 0; width: 64px; height: 1px; border: 0; background: var(--color-gold-line); }
+.post-body hr.is-style-wide { width: 100%; }
+.post-body hr.is-style-dots { width: auto; height: auto; background: none; text-align: center; color: var(--color-gold); letter-spacing: 1.2em; padding-left: 1.2em; }
+.post-body hr.is-style-dots::before { content: "···"; }
+.post-body .wp-block-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.post-body .wp-block-gallery.columns-1 { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .post-body .wp-block-gallery.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.post-body .wp-block-gallery > figure { margin: 0; position: relative; }
+.post-body .wp-block-gallery.is-cropped > figure img { aspect-ratio: 4 / 5; object-fit: cover; height: 100%; }
+.post-body .wp-block-gallery > figure:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+.post-body .wp-block-gallery.is-cropped > figure:last-child:nth-child(odd):not(:only-child) img { aspect-ratio: 16 / 9; }
+.post-body .wp-block-gallery > figcaption { grid-column: 1 / -1; margin-top: 0; }
+.post-body .wp-block-columns { display: grid; gap: 0 2rem; margin-top: 1.35rem; }
+@media (min-width: 768px) { .post-body .wp-block-columns { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+.post-body .wp-block-column > :first-child { margin-top: 0; }
+@media (max-width: 767px) { .post-body .wp-block-column + .wp-block-column { margin-top: 1.35rem; } }
+.post-body .wp-block-table { overflow-x: auto; }
+.post-body table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.6; color: var(--color-brown); }
+.post-body th, .post-body td { text-align: left; vertical-align: top; padding: 0.85rem 1rem 0.85rem 0; border-top: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+.post-body th { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brown-soft); border-top: 0; }
+.post-body tbody tr:last-child td { border-bottom: 1px solid color-mix(in srgb, var(--color-gold-line) 70%, transparent); }
+.post-body .wp-block-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
+.post-body .wp-block-buttons.is-content-justification-center { justify-content: center; }
+.post-body .wp-block-buttons.is-content-justification-right { justify-content: flex-end; }
+.post-body a.wp-block-button__link {
+  display: inline-flex; align-items: center; font-weight: 500; font-size: 0.84rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 1rem 1.9rem; line-height: 1.5; text-decoration: none; text-align: center;
+  border: 1px solid var(--color-burgundy); background: var(--color-burgundy); color: #fff; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.post-body a.wp-block-button__link:hover { background: var(--color-brown); border-color: var(--color-brown); color: #fff; }
+.post-body .is-style-outline a.wp-block-button__link { background: transparent; color: var(--color-brown); border-color: var(--color-brown); }
+.post-body .is-style-outline a.wp-block-button__link:hover { background: var(--color-brown); color: #fff; }
+.post-body .alignleft, .post-body .alignright { max-width: 50%; margin-top: 0.4rem; margin-bottom: 1rem; }
+.post-body .alignleft { float: left; margin-right: 1.75rem; }
+.post-body .alignright { float: right; margin-left: 1.75rem; }
+.post-body .aligncenter { margin-inline: auto; text-align: center; }
+.post-body .aligncenter img { margin-inline: auto; }
+.post-body img[width] { max-width: 100%; }
+.post-body figure.is-resized img, .post-body .alignleft img, .post-body .alignright img { width: auto; max-width: 100%; }
+@media (max-width: 639px) { .post-body .alignleft, .post-body .alignright { float: none; max-width: 100%; margin: 2.2rem 0 0; } }
+.post-body::after { content: ""; display: block; clear: both; }
+.post-body h2, .post-body h3, .post-body hr, .post-body .wp-block-columns, .post-body .wp-block-gallery, .post-body .wp-block-table { clear: both; }
+.post-body blockquote cite { display: block; margin-top: 0.6rem; font-family: var(--font-sans); font-style: normal; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-brown-soft); }
+.post-body blockquote p { margin-top: 0; font-size: inherit; line-height: inherit; }
+.post-body blockquote p + p { margin-top: 0.8rem; }
+.post-body .wp-block-pullquote { margin-top: 2.6rem; padding: 2.2rem 0; border-block: 1px solid var(--color-gold-line); text-align: center; }
+.post-body .wp-block-pullquote blockquote { margin: 0; padding: 0; border: 0; font-size: 1.6rem; }
+.post-body .wp-has-aspect-ratio .wp-block-embed__wrapper, .post-body .wp-block-video { position: relative; }
+.post-body .wp-has-aspect-ratio .wp-block-embed__wrapper { aspect-ratio: 16 / 9; }
+.post-body .wp-embed-aspect-4-3 .wp-block-embed__wrapper { aspect-ratio: 4 / 3; }
+.post-body .wp-has-aspect-ratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post-body iframe, .post-body video { max-width: 100%; }
+.post-body video { width: 100%; height: auto; }
+.post-body .has-text-align-center { text-align: center; }
+.post-body .has-text-align-right { text-align: right; }
+.post-body .wp-block-group > :first-child { margin-top: 0; }
+.post-body .has-background { padding: 1.5rem 1.75rem; }
+.post-body .wp-block-cover { position: relative; margin-top: 2.2rem; }
+/* blog overview: the newest article has no featured image */
+.post-feature-blank { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; background: var(--color-cream-deep); }
+.frame.is-whole .post-feature-blank img { width: 34%; height: auto; opacity: 0.2; }
