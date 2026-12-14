@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ARA_VERSION', '1.1.4' );
+define( 'ARA_VERSION', '1.1.5' );
 define( 'ARA_DIR', get_template_directory() );
 define( 'ARA_URI', get_template_directory_uri() );
 

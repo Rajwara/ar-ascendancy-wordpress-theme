@@ -71,6 +71,7 @@ function ara_run_import( $overwrite = false ) {
 		$media[ $name ] = (int) $id;
 	}
 	$log[] = count( $media ) . ' Bilder in der Mediathek.';
+	$log   = array_merge( $log, ara_import_site_icon() );
 
 	/* 3 · pages and posts: create (empty) first, so every link can point to its real address */
 	$ids     = get_option( 'ara_pages', array() );
@@ -586,4 +587,26 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			}
 		}
 	);
+}
+
+/**
+ * The brand icon as Site Icon (Customize → Site Identity), unless one is set already: browser tab,
+ * bookmarks, phone home screen. WordPress makes its icon sizes from it, as when it is chosen by hand.
+ */
+function ara_import_site_icon() {
+	$current = (int) get_option( 'site_icon' );
+	if ( $current && wp_attachment_is_image( $current ) ) {
+		return array();
+	}
+	require_once ABSPATH . 'wp-admin/includes/class-wp-site-icon.php';
+	$icon = new WP_Site_Icon();
+	add_filter( 'intermediate_image_sizes_advanced', array( $icon, 'additional_sizes' ) );
+	$id = ara_import_media( ARA_DIR . '/assets/images/site-icon.png', 'site-icon.png' );
+	remove_filter( 'intermediate_image_sizes_advanced', array( $icon, 'additional_sizes' ) );
+	if ( is_wp_error( $id ) || ! $id ) {
+		return array( 'Website-Icon: ' . ( is_wp_error( $id ) ? $id->get_error_message() : 'nicht angelegt' ) );
+	}
+	update_post_meta( $id, '_wp_attachment_context', 'site-icon' );
+	update_option( 'site_icon', $id );
+	return array( 'Website-Icon (Favicon) gesetzt.' );
 }

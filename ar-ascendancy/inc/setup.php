@@ -61,9 +61,6 @@ add_action(
 		foreach ( array( 'Manrope.woff2', 'BodoniModa.woff2' ) as $font ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( ARA_URI . '/assets/fonts/' . $font ) );
 		}
-		if ( ! has_site_icon() ) {
-			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( ARA_URI . '/assets/images/logo/monogram.svg' ) );
-		}
 		printf( '<meta name="theme-color" content="%s">' . "\n", esc_attr( ara_color( 'cream' ) ) );
 	},
 	2
@@ -193,4 +190,23 @@ add_filter(
 	},
 	10,
 	5
+);
+
+/*
+ * Favicon / app icon: the brand icon in assets/images (gold monogram on brown) whenever no Site Icon is set
+ * under Customize → Site Identity. WordPress then prints the tab icon, the Apple touch icon and the Android
+ * icon itself, and answers /favicon.ico with it. An icon chosen in the Customizer replaces it.
+ */
+add_filter(
+	'get_site_icon_url',
+	function ( $url, $size ) {
+		// a Site Icon chosen in the Customizer wins (WordPress may pass its own logo as a default when none is set)
+		if ( get_option( 'site_icon' ) && wp_attachment_is_image( (int) get_option( 'site_icon' ) ) ) {
+			return $url;
+		}
+		$file = $size <= 32 ? 'site-icon-32.png' : ( $size <= 180 ? 'site-icon-180.png' : ( $size <= 192 ? 'site-icon-192.png' : 'site-icon.png' ) );
+		return ARA_URI . '/assets/images/' . $file;
+	},
+	10,
+	2
 );

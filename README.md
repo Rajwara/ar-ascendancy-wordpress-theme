@@ -67,7 +67,7 @@ the prototype (`/en/about-me/`, `/en/articles/`).
 | Menus | **Appearance → Menus** (Hauptmenü, Rechtliches, Main menu, Legal) |
 | New blog article | **Posts → Add New**: title, text and a **featured image** (shown at the top and in the overview). The excerpt is used as the teaser. Then click "+" in the language box to write the English version. |
 | SEO title and description | Rank Math box below the editor |
-| Favicon | **Customize → Site Identity → Site Icon** |
+| Favicon (browser tab, phone home screen) | Set to the gold monogram on brown by A.R. Setup. To change it: **Customize → Site Identity → Site Icon** (square picture, at least 512 × 512 px). Without one, the theme's icon is used. |
 
 Tips:
 - **Line breaks in headings: Shift+Enter.** The big headings are shown line by line, with each line
