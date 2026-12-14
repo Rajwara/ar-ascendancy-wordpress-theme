@@ -14,7 +14,10 @@ while ( have_posts() ) :
 	?><main class="sub" lang="<?php echo esc_attr( ara_lang() ); ?>"><article><header class="mx-auto max-w-[980px] px-6 pb-12 pt-10 text-center md:px-10 md:pb-16 md:pt-16"><div class="reveal"><span class="label text-brown-soft"><?php echo esc_html( ara_t( 'blog_title' ) ); ?></span></div><div class="reveal" style="transition-delay:80ms"><h1 class="display mt-7 text-[2.4rem] leading-[1.12] text-brown [text-wrap:balance] sm:text-[2.6rem] lg:text-[3.4rem]"><?php the_title(); ?></h1></div></header><?php
 	if ( has_post_thumbnail() ) :
 		?><div class="img-reveal post-photo mx-auto px-6 md:px-8"><div class="frame is-whole"><?php
-		the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => false, 'sizes' => '(min-width: 560px) 496px, 100vw' ) );
+		$ara_meta = wp_get_attachment_metadata( get_post_thumbnail_id() );
+		$ara_ratio = ( ! empty( $ara_meta['width'] ) && ! empty( $ara_meta['height'] ) ) ? 'aspect-ratio:' . (int) $ara_meta['width'] . '/' . (int) $ara_meta['height'] : '';
+		// the proportions of the original file, so a resized copy from srcset cannot round the height differently
+		the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => false, 'sizes' => '(min-width: 560px) 496px, 100vw', 'style' => $ara_ratio ) );
 		?></div></div><?php
 	endif;
 	?><div class="post mx-auto max-w-[760px] px-6 pb-20 pt-12 md:px-8 md:pb-28 md:pt-16" data-cap="2"><div class="post-body"><?php the_content(); ?></div><?php
