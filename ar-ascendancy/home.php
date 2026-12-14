@@ -18,9 +18,9 @@ else :
 	if ( $ara_first ) :
 		the_post();
 		$ara_link = get_permalink();
-		?><article class="post-feature mt-12 md:mt-16"><div class="img-reveal post-feature-img mat"><a href="<?php echo esc_url( $ara_link ); ?>" class="frame block h-full" aria-hidden="true" tabindex="-1"><?php
+		?><article class="post-feature mt-12 md:mt-16"><div class="img-reveal post-feature-img mat"><a href="<?php echo esc_url( $ara_link ); ?>" class="frame is-whole block" aria-hidden="true" tabindex="-1"><?php
 		if ( has_post_thumbnail() ) {
-			the_post_thumbnail( 'full', array( 'alt' => '', 'fetchpriority' => 'high', 'loading' => false, 'sizes' => '(min-width: 900px) 66vw, 100vw' ) );
+			the_post_thumbnail( 'full', array( 'alt' => '', 'fetchpriority' => 'high', 'loading' => false, 'sizes' => '(min-width: 900px) 40vw, 432px' ) );
 		}
 		?></a></div><div class="post-feature-card"><div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"><span class="label text-burgundy"><?php echo esc_html( ara_t( 'latest' ) ); ?></span><span class="label text-brown-soft"><?php echo esc_html( sprintf( ara_t( 'reading' ), ara_reading_minutes() ) ); ?></span></div><div class="rule-accent mt-6"></div><h2 class="display mt-7 text-[1.6rem] leading-[1.16] text-brown md:text-[1.95rem] xl:text-[2.3rem]"><a href="<?php echo esc_url( $ara_link ); ?>" class="post-title-link"><?php the_title(); ?></a></h2><p class="mt-5 text-[1rem] leading-[1.75] text-brown-soft lg:text-[1.05rem]"><?php echo esc_html( wp_strip_all_tags( get_the_excerpt() ) ); ?></p><a href="<?php echo esc_url( $ara_link ); ?>" class="btn btn-solid mt-8"><?php echo esc_html( ara_t( 'read_more' ) ); ?><?php echo ara_arrow(); // phpcs:ignore ?></a></div></article><?php
 	endif;

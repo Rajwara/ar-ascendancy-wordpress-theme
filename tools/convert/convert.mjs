@@ -69,7 +69,17 @@ function mapHref(href) {
   }
   return href;
 }
+/* pictures the prototype takes from her previous website through /api/img/<id> (resized, graded):
+   stored in content/media under these names */
+const API_IMAGES = {
+  "72d7ff4b-52f9-41a9-8728-164ea265c5fd": "home-haltung.jpg",
+};
 function mapSrc(src) {
+  const api = src.match(/^\/api\/img\/([a-f0-9-]{36})/);
+  if (api && API_IMAGES[api[1]]) {
+    images.add(`media/${API_IMAGES[api[1]]}`);
+    return { name: API_IMAGES[api[1]] };
+  }
   const m = src.match(/^\/(media|logo)\/([^?]+)/);
   if (!m) {
     warnings.push(`unmapped image ${src}`);
@@ -150,8 +160,15 @@ function rawHtml(e) {
   return wrap("html", {}, clean(render(e, { encodeEntities: "utf8", decodeEntities: true })));
 }
 /** one image; `holder` is the element around it that the image block stands for (figure/div), or null */
-function image(img, holder, tagOverride) {
+function image(img, holder, tagOverride, picture = null) {
   const { name, url } = mapSrc(img.attribs.src);
+  // <picture> with a separate crop for phones: kept in "ara" and rebuilt by the theme
+  let phone = null;
+  if (picture) {
+    const source = kids(picture).find((n) => isEl(n) && n.name === "source");
+    const ps = source && mapSrc(source.attribs.srcset || source.attribs.srcSet || "");
+    if (ps && ps.name) phone = { phone: `{{imgid:${ps.name}}}`, phoneFor: `{{imgid:${name}}}`, phoneMedia: source.attribs.media };
+  }
   if (name && img.attribs.alt && !alts[name]) alts[name] = img.attribs.alt;
   const c = holder ? cls(holder) : "";
   const imgExtra = extraAttrs(img, ["src", "alt", "width", "height", "decoding", "data-nimg"]);
@@ -160,12 +177,12 @@ function image(img, holder, tagOverride) {
   const tag = tagOverride ?? (holder ? (holder.name === "figure" ? null : holder.name) : "unwrap");
   const attrs = withAra(
     { id: name ? `{{imgid:${name}}}` : undefined, sizeSlug: "full", linkDestination: "none", ...(c ? { className: c } : {}) },
-    { tag, attrs: holder ? extraAttrs(holder) : {}, img: imgExtra },
+    { tag, attrs: holder ? extraAttrs(holder) : {}, img: imgExtra, ...(phone || {}) },
   );
   if (!name) delete attrs.id;
   const src = name ? `{{img:${name}}}` : url;
   const alt = img.attribs.alt ?? "";
-  const json = comment("image", attrs).replace(/"\{\{imgid:([^}]+)\}\}"/, "{{imgid:$1}}");
+  const json = comment("image", attrs).replace(/"\{\{imgid:([^}]+)\}\}"/g, "{{imgid:$1}}");
   return `<!-- ${json} -->\n<figure class="wp-block-image size-full${c ? " " + esc(c) : ""}"><img src="${src}" alt="${esc(alt)}"${name ? ` class="wp-image-{{imgid:${name}}}"` : ""}/></figure>\n<!-- /wp:image -->`;
 }
 function button(a) {
@@ -260,6 +277,11 @@ function blockFor(e) {
   // one picture in a holder (figure / frame / background layer)
   const elKids = kids(e).filter(isEl);
   if (elKids.length === 1 && elKids[0].name === "img" && !kids(e).some((n) => isText(n) && n.data.trim())) return image(elKids[0], e);
+  if (elKids.length === 1 && elKids[0].name === "picture" && !kids(e).some((n) => isText(n) && n.data.trim())) {
+    const pic = elKids[0];
+    const pimg = kids(pic).find((n) => isEl(n) && n.name === "img");
+    if (pimg) return image(pimg, e, undefined, pic);
+  }
   if ((e.name === "ul" || e.name === "ol") && elKids.every((li) => li.name === "li" && isInlineOnly(li))) return list(e);
   if (elKids.length && elKids.every(isButtonLink) && !kids(e).some((n) => isText(n) && n.data.trim())) return buttons(e, false);
   if (isInlineOnly(e)) return paragraph(e);

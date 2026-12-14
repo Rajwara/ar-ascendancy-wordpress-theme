@@ -105,7 +105,7 @@ function ara_render_block( $html, $block ) {
 		return ara_render_bind( $block );
 	}
 	if ( 'core/image' === $name && ( $ara || $cls ) ) {
-		return ara_render_image( $html, $ara );
+		return ara_render_image( $html, $ara, (int) ( $attrs['id'] ?? 0 ) );
 	}
 	if ( 'core/button' === $name && ( $ara || $cls ) ) {
 		return ara_render_button( $html, $block, $ara );
@@ -129,7 +129,7 @@ function ara_render_block( $html, $block ) {
 }
 
 /** core/image → <figure|div class=…><img …></figure|div>, or the bare <img>. */
-function ara_render_image( $html, $ara ) {
+function ara_render_image( $html, $ara, $id = 0 ) {
 	if ( ! preg_match( '/<img\b[^>]*>/', $html, $m ) ) {
 		return $html;
 	}
@@ -146,6 +146,13 @@ function ara_render_image( $html, $ara ) {
 			}
 		}
 		$img = $p->get_updated_html();
+	}
+	// a separate crop for phones, only while the block still shows the photo it was made for
+	if ( ! empty( $ara['phone'] ) && ! empty( $ara['phoneMedia'] ) && $id && (int) ( $ara['phoneFor'] ?? 0 ) === $id ) {
+		$phone = wp_get_attachment_image_url( (int) $ara['phone'], 'full' );
+		if ( $phone ) {
+			$img = '<picture><source media="' . esc_attr( $ara['phoneMedia'] ) . '" srcset="' . esc_url( $phone ) . '"/>' . $img . '</picture>';
+		}
 	}
 	$tag = $ara['tag'] ?? '';
 	if ( 'unwrap' === $tag ) {

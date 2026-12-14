@@ -28,7 +28,9 @@ Needs WordPress 6.5 or newer (tested on 7.2) and PHP 7.4 or newer.
    - Rank Math titles and descriptions, the front page, the blog page and the permalinks
 4. Open the website. Done.
 
-Running the setup again only adds what is missing. Tick **Überschreiben** only if you want to reset the
+Running the setup again only adds what is missing. It also swaps in design photos that changed in a
+theme update: the same Media Library item gets the new picture, so every page that shows it updates.
+Photos Alina uploaded herself are never touched. Tick **Überschreiben** only if you want to reset the
 pages to the original design content; any edits to those pages are lost.
 
 | Page | German | English |
@@ -108,6 +110,12 @@ tools/zip.sh              builds CSS and dist/ar-ascendancy.zip
   list in `tools/convert/simplify.mjs`). Older content that still holds the spans is read the same way. In
   `theme.js`, `fitLines()` lets a nowrap line wrap only when it is clearly too long, which only happens
   after an edit.
+- Background photos with a separate phone crop (`<picture>`) keep the phone version in `ara.phone`. It is
+  only used while the block still shows the photo it was cut from (`ara.phoneFor`). After the photo is
+  replaced, the new one is shown on all screens.
+- Updating from a new prototype version: render its pages to HTML, run `npm run convert -- <html dir>
+  ar-ascendancy/content`, then `npm run simplify`, copy the changed photos into `content/media`, and port
+  CSS changes from `globals.css` into `src/theme.css`.
 - Each block can carry an `ara` attribute (`tag`, `attrs`, `arrow`). The render filter uses it to output the
   original element, for example a `<span>` instead of a `<p>`, plus `style` and `data-*` attributes, without
   breaking block validation.

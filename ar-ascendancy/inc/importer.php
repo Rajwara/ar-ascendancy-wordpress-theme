@@ -265,7 +265,9 @@ function ara_import_media( $file, $key ) {
 		)
 	);
 	if ( $existing ) {
-		return (int) $existing[0];
+		$id = (int) $existing[0];
+		ara_refresh_media( $id, $file );
+		return $id;
 	}
 	$name = basename( $file );
 	$tmp  = wp_tempnam( $name );
@@ -280,8 +282,49 @@ function ara_import_media( $file, $key ) {
 	);
 	if ( ! is_wp_error( $id ) ) {
 		update_post_meta( $id, '_ara_source', $key );
+		update_post_meta( $id, '_ara_hash', md5_file( $file ) );
 	}
 	return $id;
+}
+
+/**
+ * A design photo that was imported before but has changed in the theme (a new crop or edit):
+ * the attachment keeps its ID and address, only the picture and its sizes are replaced, so every
+ * page that shows it gets the new one. Photos the client replaced in the Media Library herself are
+ * different attachments and are not touched.
+ */
+function ara_refresh_media( $id, $file ) {
+	$hash = md5_file( $file );
+	$path = get_attached_file( $id );
+	$old  = get_post_meta( $id, '_ara_hash', true );
+	if ( ! $old && $path && file_exists( $path ) ) {
+		$old = md5_file( $path );
+	}
+	if ( $old === $hash || ! $path ) {
+		return false;
+	}
+	$meta = wp_get_attachment_metadata( $id );
+	if ( ! empty( $meta['sizes'] ) ) {
+		foreach ( $meta['sizes'] as $size ) {
+			$sized = path_join( dirname( $path ), $size['file'] );
+			if ( file_exists( $sized ) ) {
+				wp_delete_file( $sized );
+			}
+		}
+	}
+	if ( ! empty( $meta['original_image'] ) ) {
+		$orig = path_join( dirname( $path ), $meta['original_image'] );
+		if ( file_exists( $orig ) ) {
+			wp_delete_file( $orig );
+		}
+	}
+	if ( ! copy( $file, $path ) ) {
+		return false;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $path ) );
+	update_post_meta( $id, '_ara_hash', $hash );
+	return true;
 }
 
 /** A page/post this importer created earlier (by its key). */
