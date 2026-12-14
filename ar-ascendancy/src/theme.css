@@ -2396,3 +2396,8 @@ main[lang="de"] .legal h2 { hyphens: auto; }
 /* blog overview: the newest article has no featured image */
 .post-feature-blank { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; background: var(--color-cream-deep); }
 .frame.is-whole .post-feature-blank img { width: 34%; height: auto; opacity: 0.2; }
+
+/* header: the menu does not fit next to the logo (set by theme.js) → the phone menu is used */
+.site-header.nav-compact .main-nav { display: none; }
+.site-header.nav-compact .menu-toggle { display: flex; }
+.site-header.nav-compact #mobile-menu { display: flex; }

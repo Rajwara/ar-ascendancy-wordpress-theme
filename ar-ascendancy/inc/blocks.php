@@ -375,12 +375,39 @@ function ara_split_lines( $inner ) {
 		}
 		$cur = '';
 	};
-	foreach ( iterator_to_array( $root->childNodes ) as $node ) {
+	// A plain or lang span counts as a line of its own only when nothing but such spans stands between two
+	// line breaks. Text typed next to it ("<span lang=en>at its highest level</span> today") stays on its line.
+	$nodes = iterator_to_array( $root->childNodes );
+	$inline = array();
+	$seg    = array();
+	$close  = function () use ( &$seg, &$inline ) {
+		$mixed = false;
+		foreach ( $seg as $n ) {
+			if ( XML_TEXT_NODE === $n->nodeType ? '' !== trim( str_replace( "\xc2\xa0", ' ', $n->nodeValue ) ) : 'span' !== strtolower( $n->nodeName ) ) {
+				$mixed = true;
+			}
+		}
+		if ( $mixed ) {
+			foreach ( $seg as $n ) {
+				$inline[] = $n;
+			}
+		}
+		$seg = array();
+	};
+	foreach ( $nodes as $node ) {
+		if ( XML_ELEMENT_NODE === $node->nodeType && 'br' === strtolower( $node->nodeName ) ) {
+			$close();
+		} else {
+			$seg[] = $node;
+		}
+	}
+	$close();
+	foreach ( $nodes as $node ) {
 		if ( XML_ELEMENT_NODE === $node->nodeType && 'br' === strtolower( $node->nodeName ) ) {
 			$flush();
 			continue;
 		}
-		if ( XML_ELEMENT_NODE === $node->nodeType && 'span' === strtolower( $node->nodeName ) ) {
+		if ( XML_ELEMENT_NODE === $node->nodeType && 'span' === strtolower( $node->nodeName ) && ( ! in_array( $node, $inline, true ) || preg_match( '/(^|\s)(line|block)(\s|$)/', (string) $node->getAttribute( 'class' ) ) ) ) {
 			$class  = trim( $node->getAttribute( 'class' ) );
 			$lang   = $node->getAttribute( 'lang' );
 			$others = 0;

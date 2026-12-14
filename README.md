@@ -76,6 +76,14 @@ Tips:
   for the column, it wraps instead of being cut off.
 - Editing text inside existing blocks is safe. The design is built from normal WordPress blocks with extra
   design settings, so you can also duplicate, move or delete blocks.
+- **New paragraph:** pressing Enter at the end of a paragraph (or adding one with "+") gives the new paragraph
+  the same look as the one before it, as in a word processor.
+- **More FAQ questions, list points, buttons:** select one and use **Duplicate** (⋮ menu or Ctrl+Shift+D),
+  then change the text. The copy keeps the design.
+- **Longer texts are fine.** Headings, price boxes and labels that are normally kept on one line move to a
+  second line when an edited text no longer fits, instead of being cut off or pushing past the screen edge.
+- **Renaming a page** does not change the menu. Menu labels are edited in **Appearance → Menus**. If the
+  menu gets too long for the header, the site switches to the ☰ menu automatically.
 - Animations are switched off in the editor so every element is visible. They run on the live site.
 - The page template "Design – volle Breite" is for the design pages. A new page without it gets a simple text layout, like Impressum.
 

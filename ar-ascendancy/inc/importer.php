@@ -483,6 +483,20 @@ function ara_import_menus( $ids, $pll ) {
 				}
 				$log[] = "Menü „{$m[0]}“ angelegt.";
 			}
+			// Page items: WordPress leaves the label empty when it equals the page title, and then shows the page
+			// title. Pin our labels, so renaming a page does not change (or lengthen) the menu. Own labels stay.
+			$labels = array();
+			foreach ( $m[1] as $it ) {
+				if ( 'page' === $it[1] ) {
+					$labels[ (int) $it[2] ] = $it[0];
+				}
+			}
+			foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $mi ) {
+				$raw = get_post_field( 'post_title', $mi->ID, 'raw' );
+				if ( 'post_type' === $mi->type && '' === $raw && isset( $labels[ (int) $mi->object_id ] ) ) {
+					wp_update_post( array( 'ID' => $mi->ID, 'post_title' => $labels[ (int) $mi->object_id ] ) );
+				}
+			}
 			$assign[ $loc ][ $lang ] = $menu_id;
 		}
 	}

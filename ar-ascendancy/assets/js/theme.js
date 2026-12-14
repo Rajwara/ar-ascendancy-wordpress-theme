@@ -70,6 +70,20 @@
     var btn = h.querySelector(".menu-toggle");
     var menu = doc.getElementById("mobile-menu");
     if (!btn || !menu) return;
+
+    // If the menu no longer fits next to the logo (longer labels, more items), use the phone menu instead
+    var row = h.firstElementChild, nav = h.querySelector(".main-nav");
+    var compact = function () {
+      if (!row || !nav) return;
+      h.classList.remove("nav-compact");
+      if (getComputedStyle(nav).display === "none") return;
+      if (row.scrollWidth > row.clientWidth + 1 || nav.getBoundingClientRect().right > doc.documentElement.clientWidth) h.classList.add("nav-compact");
+    };
+    compact();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(compact);
+    window.addEventListener("load", compact);
+    var ct;
+    window.addEventListener("resize", function () { clearTimeout(ct); ct = setTimeout(compact, 120); });
     var bars = $$("[data-open]", btn);
     var open = false;
     var toggle = function (v) {
@@ -302,23 +316,44 @@
   /* ───── Edited texts: a line that no longer fits wraps instead of being cut off ─────
      Design lines are nowrap (some fit their column to the pixel). Only a line that is
      clearly too long, i.e. after an edit in WordPress, is allowed to wrap. */
+  /* Texts the design keeps on one line (white-space: nowrap). If an edited text no longer fits, it may
+     wrap instead of being cut off, pushing past the screen edge or widening its card. */
   function fitLines() {
-    var sel = ".lines .line, .about-h1 > span, .ab2-byline > span, .pill-note.is-two > span, .about-say.is-pair > span";
+    var sel = ".lines .line, .about-h1 > span, .ab2-byline > span, .pill-note.is-two > span, .about-say.is-pair > span," +
+      " .plan-name, .gold-line-title > span, .pill-gold, .pill-note, .whitespace-nowrap, main .btn, .hero-sign";
     var els = $$(sel);
     if (!els.length) return;
     function fit() {
+      els.forEach(function (el) { el.style.whiteSpace = ""; el.style.minWidth = ""; });
+      var vw = doc.documentElement.clientWidth;
       els.forEach(function (el) {
-        el.style.whiteSpace = "";
         var cs = getComputedStyle(el);
-        if (cs.whiteSpace !== "nowrap") return;
+        if (cs.whiteSpace !== "nowrap" || cs.display === "none") return;
+        var r = el.getBoundingClientRect();
+        if (!r.width) return;
         var over = cs.display === "inline"
-          ? el.getBoundingClientRect().width - el.parentElement.clientWidth
+          ? r.width - el.parentElement.clientWidth
           : el.scrollWidth - el.clientWidth;
-        if (over > 4) el.style.whiteSpace = "normal";
+        // pushing past the screen edge (a nowrap text can widen its whole card)
+        if (!el.closest(".ab2-timeline") && cs.position !== "fixed") over = Math.max(over, r.right - vw, -r.left);
+        if (over > 4) { el.style.whiteSpace = "normal"; el.style.minWidth = "0"; }
       });
+      // the page still scrolls sideways: a one-line text has widened its card or column, so let the texts
+      // inside every box that reaches past the screen edge wrap
+      if (doc.documentElement.scrollWidth > vw + 1) {
+        els.forEach(function (el) {
+          if (el.style.whiteSpace || el.closest(".ab2-timeline")) return;
+          for (var a = el.parentElement; a && a !== doc.body; a = a.parentElement) {
+            if (a.getBoundingClientRect().right > vw + 1) { el.style.whiteSpace = "normal"; el.style.minWidth = "0"; return; }
+          }
+        });
+      }
     }
     fit();
+    // measure again once the web fonts are in: the fallback font has other widths
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+    if (doc.fonts && doc.fonts.addEventListener) doc.fonts.addEventListener("loadingdone", fit);
+    window.addEventListener("load", fit);
     var t;
     window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 120); });
   }
