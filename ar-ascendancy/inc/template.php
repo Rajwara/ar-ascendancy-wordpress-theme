@@ -140,7 +140,7 @@ function ara_lang_switch( $class ) {
 			$out .= '<span class="text-brown" aria-current="true">' . strtoupper( $l ) . '</span>';
 		} else {
 			$out .= sprintf(
-				'<a hreflang="%1$s" title="%2$s" class="transition-colors duration-300 hover:text-burgundy" href="%3$s">%4$s</a>',
+				'<a hreflang="%1$s" title="%2$s" class="ara-lang-link transition-colors duration-300 hover:text-burgundy" href="%3$s">%4$s</a>',
 				$l,
 				esc_attr( ara_t( 'de' === $l ? 'to_de' : 'to_en' ) ),
 				esc_url( $links[ $l ] ? $links[ $l ] : home_url( '/' ) ),
