@@ -210,3 +210,40 @@ add_filter(
 	10,
 	2
 );
+
+/*
+ * No cookies for visitors: Polylang stores the language in a cookie (pll_language, one year). The site takes
+ * the language from the address (/en/ for English) and does not detect the browser language, so the cookie
+ * is not needed, and the privacy policy can say the site sets no cookies for visitors.
+ */
+add_action(
+	'wp',
+	function () {
+		if ( function_exists( 'PLL' ) && isset( PLL()->choose_lang ) && is_object( PLL()->choose_lang ) ) {
+			remove_action( 'wp', array( PLL()->choose_lang, 'maybe_setcookie' ), 7 );
+		}
+	},
+	1
+);
+
+/*
+ * No comments or pingbacks: the design has no comment section, and WordPress would otherwise still accept
+ * comments sent directly (with name, e-mail and IP address) that the privacy policy does not cover.
+ */
+add_filter( 'comments_open', '__return_false', 20 );
+add_filter( 'pings_open', '__return_false', 20 );
+add_filter( 'comments_array', '__return_empty_array', 20 );
+add_filter(
+	'xmlrpc_methods',
+	function ( $methods ) {
+		unset( $methods['pingback.ping'], $methods['pingback.extensions.getPingbacks'] );
+		return $methods;
+	}
+);
+add_filter(
+	'wp_headers',
+	function ( $headers ) {
+		unset( $headers['X-Pingback'] );
+		return $headers;
+	}
+);

@@ -126,6 +126,11 @@ tools/sizes/build.mjs     builds content/image-sizes.json from measured photo wi
 tools/zip.sh              builds CSS + minified JS and dist/ar-ascendancy.zip (src/ is left out)
 ```
 
+- Privacy (must stay true for the privacy policy): the front end loads nothing from other servers (fonts,
+  scripts and pictures are local; Calendly and LinkedIn are plain links), sets no cookies for visitors (the
+  Polylang language cookie is switched off in `inc/setup.php`, the language comes from the address), and accepts
+  no comments or pingbacks. Do not add analytics, embeds (YouTube, Calendly widget) or tracking plugins without
+  updating the privacy policy, and keep Rank Math's Analytics module disconnected.
 - Page weight: fonts are WOFF2 (all characters kept), logos are sized to 3× their largest display size, and
   design photos get exact `sizes` hints, so phones and desktops download only the photo size they show.
   After a layout change that alters photo widths, measure the displayed width of each design photo at several
