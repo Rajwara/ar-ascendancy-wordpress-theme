@@ -13,5 +13,6 @@
  "about-2023.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
  "about-2025.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
  "about-2026.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw",
- "about-heute.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, (min-width: 768px) 52vw, 86vw"
+ "about-heute.jpg": "(min-width: 1400px) 10px, (min-width: 1024px) 2vw, (min-width: 768px) 52vw, 86vw",
+ "about-heute-d.jpg": "(min-width: 1400px) 420px, (min-width: 1024px) 32vw, 2vw"
 }

@@ -2210,6 +2210,22 @@ main[lang="de"] .legal h2 { hyphens: auto; }
 .legal-link { text-decoration: underline; text-decoration-color: var(--color-gold-line); text-underline-offset: 0.2em; }
 .legal-link:hover { color: var(--color-burgundy); }
 
+/* Legal pages, full privacy policy (prototype 15 Dec): sub-headings, lists, address blocks and the review mark */
+.legal h3 { margin-top: 1.7rem; font-size: 1.04rem; font-weight: 600; line-height: 1.45; color: var(--color-brown); overflow-wrap: anywhere; }
+.legal h4 { margin-top: 1.25rem; font-size: 0.98rem; font-weight: 600; line-height: 1.45; color: var(--color-brown); overflow-wrap: anywhere; }
+main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
+.legal h2 + h3 { margin-top: 1.1rem; }
+.legal h3 + p, .legal h4 + p { margin-top: 0.5rem; }
+.legal section ul { margin: 0.7rem 0 0; padding-left: 1.25rem; list-style: disc; font-size: 1.02rem; line-height: 1.7; color: var(--color-brown-soft); overflow-wrap: anywhere; }
+.legal section ul li + li { margin-top: 0.35rem; }
+.legal section ul li::marker { color: var(--color-gold-line); }
+.legal-lines span { display: block; }
+.legal-added {
+  display: inline-block; margin-bottom: 0.7rem; padding: 0.18rem 0.6rem; border: 1px dashed var(--color-gold-line); border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-burgundy);
+}
+@media (min-width: 1024px) { .legal h3 { font-size: 1.1rem; } .legal section ul { font-size: 1.06rem; } }
+
 /* ── About on phones and tablets (client, 9 Dec): the same story as on desktop ──────────────────────
    Each stage opens with its own picture, in the desktop order, and the timeline stays under the header. */
 .ab2-inline-photo.is-stage { margin: 0.2rem 22px 2.6rem 0; }
@@ -2272,7 +2288,9 @@ main[lang="de"] .legal h2 { hyphens: auto; }
 .haltung-bg picture { display: block; width: 100%; height: 100%; }
 @media (max-width: 639.98px) {
   /* "Ready for your new reality?" card: the 6:5 cut, so face, hand and pearls show as on desktop */
-  .haltung-bg.on-band img { object-position: center; }
+  /* "Ready for your new reality?" card: its own cut for phones. Her face sits on the right beside the text and
+     the pearls of her cuff stay in; if the card is narrower than the cut, the left (canvas) side is trimmed. */
+  .haltung-bg.on-band img { object-position: 100% 50%; }
   /* behind the pain points the section is three screens tall on a phone, and filling it showed only hair.
      The upright cut now stands at the top in its own proportions and fades out below. */
   .haltung-bg.phone-top picture { height: auto; }

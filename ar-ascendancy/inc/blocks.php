@@ -306,6 +306,7 @@ function ara_line_classes() {
 		'gold-line-title' => array( '<span>', '</span>', '' ),
 		'mr-flow'         => array( '<span>', '</span>', '' ),
 		'about-say is-pair' => array( '<span>', '</span>', ' ' ),
+		'legal-lines'     => array( '<span>', '</span>', '' ),
 	);
 }
 

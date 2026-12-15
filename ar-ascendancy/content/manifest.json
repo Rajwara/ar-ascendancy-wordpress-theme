@@ -36,7 +36,7 @@
       "key": "privacy-de",
       "lang": "de",
       "title": "Datenschutzerklärung | A.R. ASCENDANCY",
-      "description": "Datenschutzerklärung von A.R. ASCENDANCY, Alina Rogall, Berlin.",
+      "description": "Datenschutzerklärung von A.R. ASCENDANCY, Alina Rogall, Berlin.",
       "mainClass": "sub",
       "h1": "Datenschutzerklärung"
     },
@@ -44,7 +44,7 @@
       "key": "home-en",
       "lang": "en",
       "title": "A.R. ASCENDANCY — Executive Coaching, Consulting, Mentoring & Strategic Advisory",
-      "description": "As a consultant, mentor & strategic advisor, I support people who want change in finding clarity, making confident decisions and leading themselves.",
+      "description": "As a consultant, mentor & strategic advisor, I help people who want change find clarity, make confident decisions and lead themselves.",
       "mainClass": "",
       "h1": "Executive Coaching -CONSULTING, MENTORING& STRATEGIC ADVISORY"
     },
@@ -76,7 +76,7 @@
       "key": "privacy-en",
       "lang": "en",
       "title": "Privacy policy | A.R. ASCENDANCY",
-      "description": "Privacy policy of A.R. ASCENDANCY, Alina Rogall, Berlin.",
+      "description": "Privacy policy of A.R. ASCENDANCY, Alina Rogall, Berlin.",
       "mainClass": "sub",
       "h1": "Privacy policy"
     }
@@ -101,8 +101,8 @@
       "seoTitle": "Exhausted again after your vacation? Why rest is not enough",
       "image": "blog-featured.jpg",
       "alt": "Calm interior in warm light",
-      "words": 782,
-      "excerpt": "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome. But perhaps it is not because you rested the wrong way on vacation."
+      "words": 776,
+      "excerpt": "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome. But perhaps it is not because you hadn’t rested properly on vacation."
     }
   },
   "blogs": {
@@ -123,12 +123,14 @@
     "media/about-2023.jpg",
     "media/about-2025.jpg",
     "media/about-2026.jpg",
+    "media/about-heute-d.jpg",
     "media/about-heute.jpg",
     "media/blog-featured.jpg",
     "media/home-cta-m.jpg",
     "media/home-cta.jpg",
     "media/home-haltung.jpg",
     "media/home-hero.jpg",
+    "media/home-speaking-c1.jpg",
     "media/home-speaking.jpg",
     "media/home-story.jpg",
     "media/offer-frame.jpg",

@@ -345,7 +345,10 @@ for (const [file, info] of Object.entries(BLOGS)) {
   if (ex && manifest.posts[post]) manifest.posts[post].excerpt = textOf(ex);
 }
 
-manifest.images = [...images].sort();
+/* photos that go into the media library without being placed on a page, so she can swap them in herself:
+   home-speaking-c1 is her other Speaking cut (C1; the page shows C5, home-speaking.jpg) */
+const LIBRARY_ONLY = ["media/home-speaking-c1.jpg"];
+manifest.images = [...new Set([...images, ...LIBRARY_ONLY])].sort();
 manifest.alts = alts;
 fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
 if (warnings.length) console.log([...new Set(warnings)].join("\n"));

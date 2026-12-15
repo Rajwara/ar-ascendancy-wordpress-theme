@@ -54,7 +54,7 @@ the prototype (`/en/about-me/`, `/en/articles/`).
 
   Sign-ups use double opt-in. They are tagged `website-de` or `website-en` and get the first name (FNAME) and language. Until Mailchimp is connected, the form shows "Die Anmeldung wird mit dem Launch der Website freigeschaltet."
 - **Calendly**: all "Kostenfreies Erstgespräch" buttons use one link: **Customize → A.R. ASCENDANCY → Links**. It is currently a placeholder; paste the real Calendly link there. LinkedIn, YouTube and the e-mail address are in the same section.
-- **Before launch**: under **Settings → Reading**, keep "Discourage search engines" on while testing and turn it off at launch. Fill in the marked "Folgt" placeholders in the Datenschutz page.
+- **Before launch**: under **Settings → Reading**, keep "Discourage search engines" on while testing and turn it off at launch. The privacy policy (DE and EN) is complete but still a draft for Alina to review. Once she has approved the text, delete the grey "Entwurf"/"Draft" note at the top and the four small "Ergänzt von PENAXIS · bitte prüfen" / "Added by PENAXIS · please review" marks (sections 6–9) in the editor: each is its own paragraph block, so select it and remove it. If the IONOS data processing agreement (AVV) is signed by then, update the hosting section to say so.
 
 ## 3. Editing guide (for Alina)
 
@@ -149,6 +149,8 @@ tools/zip.sh              builds CSS + minified JS and dist/ar-ascendancy.zip (s
 - Background photos with a separate phone crop (`<picture>`) keep the phone version in `ara.phone`. It is
   only used while the block still shows the photo it was cut from (`ara.phoneFor`). After the photo is
   replaced, the new one is shown on all screens.
+- Photos that should be in the media library without being on a page (her alternatives) are listed in
+  `LIBRARY_ONLY` in `tools/convert/convert.mjs` (currently `home-speaking-c1.jpg`, the C1 Speaking cut).
 - Updating from a new prototype version: render its pages to HTML, run `npm run convert -- <html dir>
   ar-ascendancy/content`, then `npm run simplify`, copy the changed photos into `content/media`, and port
   CSS changes from `globals.css` into `src/theme.css`.

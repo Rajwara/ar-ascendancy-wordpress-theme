@@ -9,7 +9,7 @@ import * as hp from 'htmlparser2';
 import render from 'dom-serializer';
 
 // keep in sync with ara_line_classes() in inc/blocks.php
-const LINE_CLASSES = ['lines', 'about-h1', 'ab2-byline', 'pill-note is-two', 'gold-line-title', 'mr-flow', 'about-say is-pair'];
+const LINE_CLASSES = ['lines', 'about-h1', 'ab2-byline', 'pill-note is-two', 'gold-line-title', 'mr-flow', 'about-say is-pair', 'legal-lines'];
 
 const ser = (nodes) => render(nodes, { decodeEntities: false, encodeEntities: false });
 const isWrapper = (n) => {
@@ -62,6 +62,11 @@ function simplify(html) {
 const dir = process.argv[2] || 'ar-ascendancy/content';
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.html'))) {
   const p = path.join(dir, f);
-  const { html, n } = simplify(fs.readFileSync(p, 'utf8'));
+  let { html, n } = simplify(fs.readFileSync(p, 'utf8'));
+  /* the legal pages wrap a link and the full stop after it in a bare <span> (React key holder): drop it */
+  html = html.replace(/<span>(<a [^>]*>[^<]*<\/a>[.,;:]*)<\/span>/g, (m, a) => { n++; return a; });
+  /* …and its auto-linker also links the bare words „http://“ / „https://“ (the sentence about the encrypted
+     connection) to addresses that go nowhere: keep them as plain text */
+  html = html.replace(/<a href="https?:\/\/[“”"]?" [^>]*>(https?:\/\/[“”"]?)<\/a>/g, (m, t) => { n++; return t; });
   if (n) { fs.writeFileSync(p, html); console.log(`${f}: ${n} texts simplified`); }
 }
