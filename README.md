@@ -23,9 +23,12 @@ Needs WordPress 6.5 or newer (tested on 7.2) and PHP 7.4 or newer.
    - the languages German (default, no prefix) and English (`/en/`)
    - all pages in both languages, linked as translations
    - the first blog article in DE and EN
-   - all 16 images in the Media Library, with alt texts
+   - all 20 design photos in the Media Library, with alt texts
    - the main menu and the legal menu for each language
    - Rank Math titles and descriptions, the front page, the blog page and the permalinks
+   On shared hosting (IONOS and similar) the first run can stop after about 20 seconds with the message
+   "Noch … Bilder offen": new photos take a few seconds each on the server. Click **Setup ausführen** again
+   until the message is gone and "Fertig" appears; every run continues where the last one stopped.
 4. Open the website. Done.
 
 Running the setup again only adds what is missing. It also swaps in design photos that changed in a

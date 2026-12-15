@@ -47,6 +47,15 @@ function ara_run_import( $overwrite = false ) {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
+	/* Shared hosting stops long requests (often after 30-60 s) and shows a white page. Ask for more time,
+	   keep going if the browser gives up, and import the photos in portions (see the time budget below). */
+	ignore_user_abort( true );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	wp_raise_memory_limit( 'image' );
+	$started = microtime( true );
+
 	$log      = array();
 	$dir      = ARA_DIR . '/content';
 	$manifest = json_decode( file_get_contents( $dir . '/manifest.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -61,8 +70,15 @@ function ara_run_import( $overwrite = false ) {
 
 	/* 2 · pictures */
 	$media = array();
+	$missing = 0;
 	foreach ( $manifest['images'] as $rel ) {
-		$name    = basename( $rel );
+		$name = basename( $rel );
+		/* new photos take a few seconds each (WordPress makes all sizes): after 20 s stop and ask for another
+		   run, which skips the photos already in the library. Pages are only written once all photos exist. */
+		if ( microtime( true ) - $started > (float) apply_filters( 'ara_import_budget', 20 ) && ! ara_media_exists( $name ) ) {
+			++$missing;
+			continue;
+		}
 		$id = ara_import_media( $dir . '/media/' . $name, $name );
 		if ( is_wp_error( $id ) ) {
 			$log[] = "Bild {$name}: " . $id->get_error_message();
@@ -71,6 +87,10 @@ function ara_run_import( $overwrite = false ) {
 		$media[ $name ] = (int) $id;
 	}
 	$log[] = count( $media ) . ' Bilder in der Mediathek.';
+	if ( $missing ) {
+		$log[] = "Noch {$missing} Bilder offen: der Server braucht für neue Bilder etwas Zeit. Bitte „Setup ausführen“ noch einmal klicken (so oft, bis diese Meldung nicht mehr erscheint).";
+		return $log;
+	}
 	$log   = array_merge( $log, ara_import_site_icon() );
 
 	/* 3 · pages and posts: create (empty) first, so every link can point to its real address */
@@ -253,6 +273,21 @@ function ara_run_import( $overwrite = false ) {
 }
 
 /** One picture into the media library (once: found again by its source key). */
+/** Whether a design photo is already in the Media Library (imported by an earlier run). */
+function ara_media_exists( $key ) {
+	return (bool) get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'meta_key'       => '_ara_source', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'fields'         => 'ids',
+			'posts_per_page' => 1,
+			'lang'           => '',
+		)
+	);
+}
+
 function ara_import_media( $file, $key ) {
 	$existing = get_posts(
 		array(
