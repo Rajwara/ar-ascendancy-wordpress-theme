@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ARA_VERSION', '1.1.8' );
+define( 'ARA_VERSION', '1.1.9' );
 define( 'ARA_DIR', get_template_directory() );
 define( 'ARA_URI', get_template_directory_uri() );
 
@@ -23,4 +23,5 @@ require ARA_DIR . '/inc/customizer.php';
 require ARA_DIR . '/inc/template.php';
 require ARA_DIR . '/inc/blocks.php';
 require ARA_DIR . '/inc/newsletter.php';
+require ARA_DIR . '/inc/consent.php';
 require ARA_DIR . '/inc/importer.php';

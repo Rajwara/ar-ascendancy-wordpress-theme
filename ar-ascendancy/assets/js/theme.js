@@ -58,11 +58,22 @@
     var h = doc.querySelector(".site-header");
     if (!h) return;
     var scrolled = null;
+    var open = false;
     var set = function () {
       var s = window.scrollY > 24;
       if (s === scrolled) return;
       scrolled = s;
+      if (open) return; // the open phone menu keeps the plain cream header
       swap(h, s ? h.dataset.top : h.dataset.scrolled, s ? h.dataset.scrolled : h.dataset.top);
+    };
+    /* While the phone menu is open the header has no blur and no transition: a backdrop-filter makes the
+       header the frame for the fixed full-screen menu, which then only covered the header and let the page
+       show through (prototype, 17 Dec). */
+    var FX = "transition-[background-color,box-shadow,backdrop-filter] duration-500";
+    var plain = function (v) {
+      var state = scrolled ? h.dataset.scrolled : h.dataset.top;
+      if (v) swap(h, FX + " " + state, "bg-cream");
+      else swap(h, "bg-cream", FX + " " + state);
     };
     set();
     window.addEventListener("scroll", set, { passive: true });
@@ -85,8 +96,8 @@
     var ct;
     window.addEventListener("resize", function () { clearTimeout(ct); ct = setTimeout(compact, 120); });
     var bars = $$("[data-open]", btn);
-    var open = false;
     var toggle = function (v) {
+      if (v !== open) plain(v);
       open = v;
       btn.setAttribute("aria-expanded", String(v));
       btn.setAttribute("aria-label", v ? btn.dataset.labelClose : btn.dataset.labelOpen);
@@ -98,6 +109,64 @@
     $$("a", menu).forEach(function (a) {
       a.addEventListener("click", function () { toggle(false); });
     });
+  }
+
+  /* ───── Consent: Google Analytics only after "Akzeptieren" (inc/consent.php) ───── */
+  function consent() {
+    var bar = doc.getElementById("ara-consent");
+    if (!bar) return;
+    var id = bar.dataset.ga, KEY = "ara_consent", YEAR = 365 * 864e5, loaded = false;
+    var get = function () {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || "null");
+        return v && v.t && Date.now() - v.t < YEAR ? v.c : null; // ask again after 12 months
+      } catch (e) { return null; }
+    };
+    var put = function (c) {
+      try { localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {}
+    };
+    var load = function () {
+      if (loaded || !id) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", id);
+      var s = doc.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      doc.head.appendChild(s);
+    };
+    // consent withdrawn: let Google's _ga cookies expire on this host and its parent domains
+    var expire = function () {
+      var parts = location.hostname.split(".");
+      doc.cookie.split(";").forEach(function (c) {
+        var n = c.split("=")[0].trim();
+        if (!/^_ga/.test(n)) return;
+        var gone = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        doc.cookie = gone;
+        for (var i = 0; i < parts.length - 1; i++) doc.cookie = gone + "; domain=." + parts.slice(i).join(".");
+      });
+    };
+    var show = function (v) {
+      bar.hidden = !v;
+      if (v) bar.focus({ preventScroll: true }); // the card, not a button: neither choice is pre-selected
+    };
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]");
+      if (!b) return;
+      var c = b.dataset.consent, was = get();
+      put(c);
+      show(false);
+      if (c === "granted") load();
+      else if (was === "granted" || loaded) { expire(); location.reload(); }
+    });
+    $$("[data-consent-open]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); show(true); });
+    });
+    var c = get();
+    if (c === "granted") load();
+    else if (!c) show(true);
   }
 
   /* ───── Reveal (fade-up, masked lines, image settle) ───── */
@@ -371,6 +440,7 @@
     plans();
     story();
     newsletter();
+    consent();
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init);
   else init();

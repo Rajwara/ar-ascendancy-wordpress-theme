@@ -57,6 +57,8 @@ the prototype (`/en/about-me/`, `/en/articles/`).
 
   Sign-ups use double opt-in. They are tagged `website-de` or `website-en` and get the first name (FNAME) and language. Until Mailchimp is connected, the form shows "Die Anmeldung wird mit dem Launch der Website freigeschaltet."
 - **Calendly**: all "Kostenfreies Erstgespräch" buttons use one link: **Customize → A.R. ASCENDANCY → Links**. It is currently a placeholder; paste the real Calendly link there. LinkedIn, YouTube and the e-mail address are in the same section.
+- **Google Analytics 4 (optional)**: paste the Measurement ID (`G-…`) under **Customize → A.R. ASCENDANCY → Analytics**. Only then does the site show a small cookie banner ("Ablehnen" / "Akzeptieren", both equal). Google is loaded only after "Akzeptieren"; nothing is sent before. A "Cookie-Einstellungen" link in the footer lets visitors change their choice; withdrawing removes the `_ga` cookies. In Google Analytics, set data retention to 14 months (Admin → Data collection → Data retention) and accept the data processing terms. Without an ID there is no banner and no Google request. The privacy policy already describes GA4 this way.
+- **Google Search Console** needs no code in the theme: verify the domain with a DNS TXT record at IONOS, or paste the HTML tag into Rank Math → General Settings → Webmaster Tools.
 - **Before launch**: under **Settings → Reading**, keep "Discourage search engines" on while testing and turn it off at launch. The privacy policy (DE and EN) is complete but still a draft for Alina to review. Once she has approved the text, delete the grey "Entwurf"/"Draft" note at the top and the four small "Ergänzt von PENAXIS · bitte prüfen" / "Added by PENAXIS · please review" marks (sections 6–9) in the editor: each is its own paragraph block, so select it and remove it. If the IONOS data processing agreement (AVV) is signed by then, update the hosting section to say so.
 
 ## 3. Editing guide (for Alina)
@@ -105,6 +107,14 @@ Writing blog articles:
 - The overview shows 10 articles per page (Settings → Reading), then page numbers appear.
 
 ## 4. For developers
+
+Changes in 1.1.9 (prototype update 6): about page (photo position on phones and tablets), offers wording,
+privacy policy (GA4 after consent, Search Console, Zoom, Telegram Business, IONOS AVV, highlighted Art. 21 box),
+cookie banner for GA4 (`inc/consent.php`, `consent()` in theme.js), new favicon (flat gold mark on brown; A.R. Setup
+updates the theme's own icon but never one chosen by hand), phone menu without blur while open. Speed: leaner
+`<head>` (no RSD/shortlink/REST/oEmbed discovery links or comments feed), WordPress's unused default colour and
+gradient presets removed from the inline styles (about 7 KB less HTML per page), header monogram served at its
+shown size, logo link name starts with its visible text.
 
 ```
 ar-ascendancy/            the theme (this folder is what gets zipped)

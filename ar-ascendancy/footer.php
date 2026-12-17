@@ -14,6 +14,7 @@ $ara_yt   = ara_link( 'youtube' );
 	foreach ( ara_menu_items( 'legal' ) as $ara_it ) {
 		printf( '<a href="%1$s"%2$s class="flink text-[0.85rem]">%3$s</a>', esc_url( $ara_it['url'] ), $ara_it['target'] ? ' target="' . esc_attr( $ara_it['target'] ) . '"' : '', esc_html( $ara_it['label'] ) );
 	}
+	ara_consent_link( 'flink text-[0.85rem]' );
 	?></div><p class="mt-10 text-[0.72rem] tracking-[0.06em] text-brown-soft md:hidden"><?php echo esc_html( ara_t( 'copyright' ) ); ?></p></div></div></div><p class="absolute bottom-6 right-4 hidden text-[0.72rem] tracking-[0.06em] text-brown-soft md:block lg:right-6"><?php echo esc_html( ara_t( 'copyright' ) ); ?></p></div></footer>
 <?php wp_footer(); ?>
 </body>

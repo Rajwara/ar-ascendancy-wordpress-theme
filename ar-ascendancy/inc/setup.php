@@ -98,6 +98,50 @@ add_action(
 /* Quieter head: emoji script and styles are not used by the design. */
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+/* Lighter head: links no visitor or browser of this site uses (comments are off, no XML-RPC clients, no
+   oEmbed of her pages elsewhere). The blog's RSS feed link and Rank Math's tags stay. */
+add_filter( 'feed_links_show_comments_feed', '__return_false' );
+remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+remove_action( 'wp_head', 'rest_output_link_wp_head' );
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+add_filter(
+	'wp_resource_hints',
+	function ( $urls, $type ) {
+		if ( 'dns-prefetch' !== $type ) {
+			return $urls;
+		}
+		$own = wp_parse_url( home_url(), PHP_URL_HOST );
+		return array_values(
+			array_filter(
+				$urls,
+				function ( $u ) use ( $own ) {
+					$host = wp_parse_url( is_array( $u ) ? ( $u['href'] ?? '' ) : $u, PHP_URL_HOST );
+					return $host && $host !== $own; // a dns-prefetch for the site's own host does nothing
+				}
+			)
+		);
+	},
+	10,
+	2
+);
+
+/**
+ * Block presets on the front end: only what the editor can actually apply. WordPress prints its default
+ * palette (vivid-cyan-blue, pale-pink, …) and gradients on every page even though theme.json switches them
+ * off in the editor; dropping them saves about half of this inline style. Brand colours, font sizes,
+ * font families, spacing and shadows stay.
+ */
+function ara_lean_presets( $css ) {
+	$defaults = 'black|cyan-bluish-gray|white|pale-pink|vivid-red|luminous-vivid-orange|luminous-vivid-amber|light-green-cyan|vivid-green-cyan|pale-cyan-blue|vivid-cyan-blue|vivid-purple';
+	$css      = preg_replace( '/--wp--preset--gradient--[a-z0-9-]+:[^;}]+;?/', '', $css );
+	$css      = preg_replace( '/--wp--preset--color--(?:' . $defaults . '):[^;}]+;?/', '', $css );
+	$css      = preg_replace( '/\.has-[a-z0-9-]+-gradient-background\{[^}]*\}/', '', $css );
+	$css      = preg_replace( '/\.has-(?:' . $defaults . ')-(?:color|background-color|border-color)\{[^}]*\}/', '', $css );
+	return $css;
+}
 
 /** Body classes the CSS relies on for pages built from the design. */
 add_filter(
@@ -149,7 +193,7 @@ add_action(
 		if ( function_exists( 'wp_get_global_stylesheet' ) ) {
 			wp_register_style( 'ara-presets', false, array(), ARA_VERSION );
 			wp_enqueue_style( 'ara-presets' );
-			wp_add_inline_style( 'ara-presets', wp_get_global_stylesheet( array( 'variables', 'presets' ) ) );
+			wp_add_inline_style( 'ara-presets', ara_lean_presets( wp_get_global_stylesheet( array( 'variables', 'presets' ) ) ) );
 		}
 	},
 	100

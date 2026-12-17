@@ -78,6 +78,10 @@ function ara_texts() {
 			'nl_known'       => 'Diese E-Mail-Adresse ist bereits angemeldet. Danke!',
 			'nl_error'       => 'Die Anmeldung hat leider nicht geklappt. Bitte versuche es später noch einmal.',
 			'nl_invalid'     => 'Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein und bestätige die Einwilligung.',
+			'ck_link'        => 'Cookie-Einstellungen',
+			'ck_text'        => 'Mit deiner Einwilligung nutzen wir Google Analytics, um zu verstehen, wie unsere Website genutzt wird. Dafür werden Cookies gesetzt, und Daten können an Google (auch in den USA) übermittelt werden. Ohne Einwilligung wird nichts geladen. Du kannst deine Entscheidung jederzeit über „Cookie-Einstellungen“ am Ende jeder Seite ändern. Mehr in der',
+			'ck_deny'        => 'Ablehnen',
+			'ck_accept'      => 'Akzeptieren',
 			// 404
 			'nf_label'       => 'Fehler 404',
 			'nf_title'       => 'Diese Seite gibt es nicht.',
@@ -132,6 +136,10 @@ function ara_texts() {
 			'nl_known'       => 'This e-mail address is already subscribed. Thank you!',
 			'nl_error'       => 'Unfortunately the sign-up did not work. Please try again later.',
 			'nl_invalid'     => 'Please enter your first name and a valid e-mail address and confirm your consent.',
+			'ck_link'        => 'Cookie settings',
+			'ck_text'        => 'With your consent we use Google Analytics to understand how our website is used. This sets cookies, and data may be transferred to Google (including in the USA). Without consent nothing is loaded. You can change your choice at any time via “Cookie settings” at the end of every page. More in the',
+			'ck_deny'        => 'Decline',
+			'ck_accept'      => 'Accept',
 			'nf_label'       => 'Error 404',
 			'nf_title'       => 'This page does not exist.',
 			'nf_text'        => 'It may have moved. The homepage leads to everything else.',
@@ -152,6 +160,7 @@ function ara_editable_texts() {
 		'nl_claim'    => __( 'Newsletter-Zeile auf der Blogseite', 'ar-ascendancy' ),
 		'nl_optin'    => __( 'Hinweis unter dem Newsletter-Button', 'ar-ascendancy' ),
 		'nl_ok'       => __( 'Newsletter: Meldung nach der Anmeldung', 'ar-ascendancy' ),
+		'ck_text'     => __( 'Cookie-Banner: Text (nur mit Google Analytics)', 'ar-ascendancy' ),
 	);
 }
 
@@ -171,4 +180,18 @@ function ara_t( $key, $lang = null ) {
 /** Echo a text, escaped (texts that may hold a <br> are allowed it). */
 function ara_e( $key ) {
 	echo wp_kses( ara_t( $key ), array( 'br' => array() ) );
+}
+
+/**
+ * Accessible name of the logo link: it starts with what is visible (wordmark and the line under it),
+ * so speech control ("click A.R. Ascendancy …") and screen readers agree, then says where it goes.
+ */
+function ara_home_label() {
+	$label = ara_t( 'home_label' );
+	$brand = 'A.R. ASCENDANCY';
+	$line  = trim( wp_strip_all_tags( ara_t( 'tagline' ) ) );
+	if ( '' === $line || 0 !== strpos( $label, $brand ) || false !== stripos( $label, $line ) ) {
+		return $label;
+	}
+	return $brand . ' ' . $line . substr( $label, strlen( $brand ) );
 }

@@ -630,9 +630,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
  */
 function ara_import_site_icon() {
 	$current = (int) get_option( 'site_icon' );
-	if ( $current && wp_attachment_is_image( $current ) ) {
-		return array();
+	$ours    = $current && 'site-icon.png' === get_post_meta( $current, '_ara_source', true );
+	if ( $current && wp_attachment_is_image( $current ) && ! $ours ) {
+		return array(); // an icon she chose herself stays
 	}
+	$before = $ours ? get_post_meta( $current, '_ara_hash', true ) : '';
 	require_once ABSPATH . 'wp-admin/includes/class-wp-site-icon.php';
 	$icon = new WP_Site_Icon();
 	add_filter( 'intermediate_image_sizes_advanced', array( $icon, 'additional_sizes' ) );
@@ -643,5 +645,9 @@ function ara_import_site_icon() {
 	}
 	update_post_meta( $id, '_wp_attachment_context', 'site-icon' );
 	update_option( 'site_icon', $id );
+	if ( $ours ) {
+		// the theme's own icon: refreshed in place when the theme brings a new one
+		return $before !== get_post_meta( $id, '_ara_hash', true ) ? array( 'Website-Icon (Favicon) aktualisiert.' ) : array();
+	}
 	return array( 'Website-Icon (Favicon) gesetzt.' );
 }

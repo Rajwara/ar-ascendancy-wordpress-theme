@@ -14,12 +14,12 @@ $ara_items = ara_menu_items( 'primary' );
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header class="site-header sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 bg-transparent" data-scrolled="bg-cream/85 backdrop-blur-md shadow-[0_1px_0_0_rgba(201,173,140,0.45)]" data-top="bg-transparent"><div class="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3 md:px-10 md:py-4 lg:px-14"><a class="group flex flex-col items-center gap-[6px]" aria-label="<?php echo esc_attr( ara_t( 'home_label' ) ); ?>" href="<?php echo esc_url( ara_page_url( 'home' ) ); ?>"><?php
+<header class="site-header sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 bg-transparent" data-scrolled="bg-cream/85 backdrop-blur-md shadow-[0_1px_0_0_rgba(201,173,140,0.45)]" data-top="bg-transparent"><div class="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3 md:px-10 md:py-4 lg:px-14"><a class="group flex flex-col items-center gap-[6px]" aria-label="<?php echo esc_attr( ara_home_label() ); ?>" href="<?php echo esc_url( ara_page_url( 'home' ) ); ?>"><?php
 	$ara_logo = get_theme_mod( 'custom_logo' );
 	if ( $ara_logo ) :
 		echo wp_get_attachment_image( $ara_logo, 'full', false, array( 'class' => 'h-10 w-auto transition-opacity duration-500 group-hover:opacity-80 md:h-12', 'alt' => 'A.R. ASCENDANCY', 'loading' => false, 'decoding' => 'async' ) );
 	else :
-		?><img alt="" width="654" height="660" decoding="async" class="h-10 w-auto transition-opacity duration-500 group-hover:opacity-80 md:h-12" src="<?php echo esc_url( ARA_URI . '/assets/images/logo/monogram-original@2x.png' ); ?>"/><img alt="A.R. ASCENDANCY" width="926" height="66" decoding="async" class="h-[9px] w-auto md:h-[11px]" src="<?php echo esc_url( ARA_URI . '/assets/images/logo/wordmark-original@2x.png' ); ?>"/><?php
+		?><img alt="" width="143" height="144" decoding="async" class="h-10 w-auto transition-opacity duration-500 group-hover:opacity-80 md:h-12" src="<?php echo esc_url( ARA_URI . '/assets/images/logo/monogram-144.png' ); ?>"/><img alt="A.R. ASCENDANCY" width="926" height="66" decoding="async" class="h-[9px] w-auto md:h-[11px]" src="<?php echo esc_url( ARA_URI . '/assets/images/logo/wordmark-original@2x.png' ); ?>"/><?php
 	endif;
 	?><span class="label mt-[5px] whitespace-nowrap text-[0.44rem] leading-none tracking-[0.22em] text-brown md:mt-[7px] md:text-[0.5rem]"><?php echo esc_html( ara_t( 'tagline' ) ); ?></span></a><nav class="main-nav hidden items-center gap-8 lg:flex lg:gap-9" aria-label="<?php echo esc_attr( ara_t( 'main_nav' ) ); ?>"><?php
 	foreach ( $ara_items as $ara_it ) {
