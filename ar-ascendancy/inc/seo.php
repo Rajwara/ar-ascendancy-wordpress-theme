@@ -95,18 +95,23 @@ function ara_seo_setup() {
 	return array( 'SEO-Grundeinstellungen in Rank Math gesetzt (Marke, Logo, Vorschaubild für LinkedIn/WhatsApp).' );
 }
 
-/* English pages share the English picture (Rank Math has one default picture for the whole site). */
+/* Each language shares its own picture (Rank Math has one default picture for the whole site). Works in both
+   directions, so it does not matter which of the two ends up stored (a plugin that saves its settings on an
+   English page stores the English one). A different picture Alina chooses herself is left alone. */
 add_filter(
 	'option_rank-math-options-titles',
 	function ( $o ) {
-		if ( is_admin() || ! is_array( $o ) || ! function_exists( 'ara_lang' ) || 'en' !== ara_lang() ) {
+		if ( is_admin() || ! is_array( $o ) || ! function_exists( 'ara_lang' ) || empty( $o['open_graph_image_id'] ) ) {
 			return $o;
 		}
 		$imgs = (array) get_option( 'ara_share_images', array() );
+		$de   = (int) ( $imgs['de'] ?? 0 );
 		$en   = (int) ( $imgs['en'] ?? 0 );
-		if ( $en && ! empty( $o['open_graph_image_id'] ) && (int) $o['open_graph_image_id'] === (int) ( $imgs['de'] ?? 0 ) ) {
-			$o['open_graph_image']    = wp_get_attachment_url( $en );
-			$o['open_graph_image_id'] = $en;
+		$now  = (int) $o['open_graph_image_id'];
+		$want = 'en' === ara_lang() ? $en : $de;
+		if ( $de && $en && $now !== $want && in_array( $now, array( $de, $en ), true ) ) {
+			$o['open_graph_image']    = wp_get_attachment_url( $want );
+			$o['open_graph_image_id'] = $want;
 		}
 		return $o;
 	}

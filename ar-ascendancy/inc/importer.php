@@ -269,6 +269,7 @@ function ara_run_import( $overwrite = false ) {
 	flush_rewrite_rules( false );
 	// Polylang adds its language rules on the next request: refresh the rules once more then
 	update_option( 'ara_flush_rewrite', 1 );
+	$log   = array_merge( $log, ara_webp_backfill() );
 	$log[] = 'Fertig.';
 	return $log;
 }

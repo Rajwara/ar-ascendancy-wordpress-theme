@@ -111,6 +111,14 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.2 (speed, `inc/webp.php`): every JPEG/PNG in the media library gets a WebP copy next to it
+(`name.jpg.webp`, about 35-40 % smaller at the same look), made on upload/edit and for existing pictures by
+A.R. Setup (re-run it once after updating; in portions if the server is slow). The site serves the copies by
+rewriting only the `src`/`srcset` addresses, so markup, layout and animations are unchanged; the originals stay
+for share images, the editor and downloads. A tiny inline script puts the original back in the rare browser
+without WebP. Deleting a picture deletes its copy. Fonts are unchanged. Also: the share-image language swap now
+works in both directions (German pages showed the English picture once the English one had been stored).
+
 Changes in 1.2.1 (on-page SEO, `inc/seo.php`): A.R. Setup configures Rank Math once (brand as organisation with
 logo and LinkedIn, branded share pictures `assets/images/share-de.jpg` / `share-en.jpg` as default preview image
 per language, no author labels in link previews, author archive off so the login name is never public), normal
