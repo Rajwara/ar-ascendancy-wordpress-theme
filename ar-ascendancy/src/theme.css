@@ -2441,3 +2441,16 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
 @media (min-width: 640px) { .consent-bar { left: 1.5rem; bottom: 1.5rem; padding: 1.5rem 1.6rem 1.6rem; } }
 @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .consent-bar { animation: none; } }
+
+/* Offer boxes: tool names in Caviar Dreams (client, 18 Dec) */
+.plan-h.is-caviar { font-family: var(--font-caviar); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.06em; }
+
+/* 1:1 page, pain points on phones (client, 18 Dec): the golden canvas fills the whole section like behind the
+   gain points; the upright photo stays at the top and fades into it */
+.haltung-bg.phone-fill { display: none; }
+@media (max-width: 639.98px) {
+  .haltung-bg.phone-fill { display: block; }
+  .haltung-bg.phone-fill img { object-position: center top; }
+  .haltung-bg.phone-fill::after { background: none; }
+  .haltung-bg.phone-top::after { background: none; }
+}

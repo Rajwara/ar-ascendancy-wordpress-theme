@@ -108,6 +108,12 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.0 (prototype update 7): offers page texts (Clarity Mirror and Priority Support Slot rewritten,
+tool names in Caviar Dreams, WhatsApp Business instead of Telegram, contract matters via e-mail), the golden
+canvas behind the pain points on phones (`.haltung-bg.phone-fill`), privacy policy (phone calls for first
+conversations, WhatsApp Business section instead of Telegram), six refreshed photos (about-2023, about-heute,
+about-heute-d, home-cta-m, offer-hero, offer-quote; A.R. Setup replaces them in place), square favicon with a larger mark.
+
 Changes in 1.1.9 (prototype update 6): about page (photo position on phones and tablets), offers wording,
 privacy policy (GA4 after consent, Search Console, Zoom, Telegram Business, IONOS AVV, highlighted Art. 21 box),
 cookie banner for GA4 (`inc/consent.php`, `consent()` in theme.js), new favicon (flat gold mark on brown; A.R. Setup
