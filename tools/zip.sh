@@ -8,4 +8,7 @@ npx esbuild ar-ascendancy/assets/js/theme.js --minify --target=es2017 --outfile=
 mkdir -p dist
 rm -f dist/ar-ascendancy.zip
 zip -9 -rq dist/ar-ascendancy.zip ar-ascendancy -x '*.DS_Store' -x '*/node_modules/*' -x 'ar-ascendancy/src/*'
+rm -f dist/ar-coming-soon.zip
+zip -9 -rq dist/ar-coming-soon.zip ar-coming-soon -x '*.DS_Store'
+echo "dist/ar-coming-soon.zip ($(du -h dist/ar-coming-soon.zip | cut -f1))"
 echo "dist/ar-ascendancy.zip ($(du -h dist/ar-ascendancy.zip | cut -f1))"

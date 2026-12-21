@@ -61,6 +61,8 @@ the prototype (`/en/about-me/`, `/en/articles/`).
 - **Google Search Console** needs no code in the theme: verify the domain with a DNS TXT record at IONOS, or paste the HTML tag into Rank Math → General Settings → Webmaster Tools.
 - **Before launch**: under **Settings → Reading**, keep "Discourage search engines" on while testing and turn it off at launch. The privacy policy (DE and EN) is complete but still a draft for Alina to review. Once she has approved the text, delete the grey "Entwurf"/"Draft" note at the top and the four small "Ergänzt von PENAXIS · bitte prüfen" / "Added by PENAXIS · please review" marks (sections 6–9) in the editor: each is its own paragraph block, so select it and remove it. If the IONOS data processing agreement (AVV) is signed by then, update the hosting section to say so.
 
+- **Coming soon page**: install the separate plugin `dist/ar-coming-soon.zip` (Plugins → Add New → Upload Plugin), then switch it on under **Settings → Coming Soon**. Visitors see a page in the A.R. ASCENDANCY design (DE, and EN under /en/) with e-mail, LinkedIn and an optional newsletter form; logged-in editors see the real site, Impressum and Datenschutz stay open, and a guest preview link shows the site to others without a login. For the launch, untick and save. Details in `ar-coming-soon/readme.txt`.
+
 ## 3. Editing guide (for Alina)
 
 | What | Where |
