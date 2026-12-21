@@ -92,6 +92,7 @@ function ara_run_import( $overwrite = false ) {
 		return $log;
 	}
 	$log   = array_merge( $log, ara_import_site_icon() );
+	$log   = array_merge( $log, ara_seo_setup() );
 
 	/* 3 · pages and posts: create (empty) first, so every link can point to its real address */
 	$ids     = get_option( 'ara_pages', array() );
@@ -592,6 +593,9 @@ function ara_setup_page() {
 			<?php foreach ( $plugins as $name => $ok ) : ?>
 				<li><?php echo $ok ? '✅' : '⚠️'; ?> <?php echo esc_html( $name ); ?> <?php echo $ok ? '' : '– bitte unter Plugins → Installieren hinzufügen und aktivieren (vor dem Setup)'; ?></li>
 			<?php endforeach; ?>
+			<?php if ( class_exists( 'RankMath\\Helper' ) && method_exists( 'RankMath\\Helper', 'is_invalid_registration' ) && \RankMath\Helper::is_invalid_registration() ) : ?>
+				<li>⚠️ <strong>Rank Math ist noch nicht eingerichtet</strong> und gibt deshalb keine Titel, Beschreibungen und Vorschaubilder aus. Unter <a href="<?php echo esc_url( admin_url( 'admin.php?page=rank-math-registration' ) ); ?>">Rank Math → Einrichtung</a> ein kostenloses Konto verbinden oder unten „Skip“ wählen, den Assistenten beenden und danach dieses Setup erneut ausführen.</li>
+			<?php endif; ?>
 		</ul>
 		<form method="post">
 			<?php wp_nonce_field( 'ara_setup' ); ?>
