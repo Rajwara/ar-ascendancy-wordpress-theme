@@ -4,10 +4,13 @@
  * no cookies are set (only the optional guest preview link sets one, for the invited person).
  *
  * @package ar-coming-soon
- * @var string $lang de|en
+ * @var string        $lang       de|en
+ * @var WP_Post|null  $arcs_legal Impressum or Datenschutz to show inside the page, or null
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$arcs_legal = isset( $arcs_legal ) && $arcs_legal instanceof WP_Post ? $arcs_legal : null;
 
 $arcs_o        = arcs_options();
 $arcs_headline = $arcs_o[ 'headline_' . $lang ];
@@ -19,7 +22,15 @@ $arcs_imprint  = arcs_page( 'legal', $lang );
 $arcs_privacy  = arcs_page( 'privacy', $lang );
 $arcs_other    = 'en' === $lang ? 'de' : 'en';
 $arcs_switch   = ( function_exists( 'pll_home_url' ) && function_exists( 'pll_languages_list' ) && in_array( $arcs_other, (array) pll_languages_list( array( 'fields' => 'slug' ) ), true ) ) ? pll_home_url( $arcs_other ) : '';
-$arcs_nl       = $arcs_o['newsletter'] && arcs_newsletter_available() && function_exists( 'ara_t' );
+if ( $arcs_switch && $arcs_legal && function_exists( 'pll_get_post' ) ) {
+	$arcs_tr     = pll_get_post( $arcs_legal->ID, $arcs_other );
+	$arcs_switch = $arcs_tr ? get_permalink( $arcs_tr ) : $arcs_switch;
+}
+$arcs_home   = arcs_page( 'home', $lang );
+$arcs_login  = $arcs_o['login'] ? arcs_login_url() : '';
+$arcs_launch = arcs_launch_ts();
+$arcs_left   = $arcs_launch ? $arcs_launch - time() : 0;
+$arcs_nl       = ! $arcs_legal && $arcs_o['newsletter'] && arcs_newsletter_available() && function_exists( 'ara_t' );
 $arcs_notice   = '';
 if ( $arcs_nl && isset( $_GET['newsletter'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 	$arcs_k = sanitize_key( wp_unslash( $_GET['newsletter'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -44,7 +55,7 @@ $arcs_ver = '?ver=' . ARCS_VERSION;
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?php echo esc_html( arcs_t( 'title', $lang ) . ' | ' . get_bloginfo( 'name' ) ); ?></title>
+<title><?php echo esc_html( ( $arcs_legal ? get_the_title( $arcs_legal ) : arcs_t( 'title', $lang ) ) . ' | ' . get_bloginfo( 'name' ) ); ?></title>
 <meta name="description" content="<?php echo esc_attr( $arcs_text ); ?>">
 <link rel="preload" href="<?php echo esc_url( $arcs_f . 'BodoniModa.woff2' . $arcs_ver ); ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?php echo esc_url( $arcs_f . 'Manrope.woff2' . $arcs_ver ); ?>" as="font" type="font/woff2" crossorigin>
@@ -53,7 +64,7 @@ $arcs_ver = '?ver=' . ARCS_VERSION;
 @font-face{font-family:"Bodoni Moda";src:url("<?php echo esc_url( $arcs_f . 'BodoniModa.woff2' . $arcs_ver ); ?>") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Manrope";src:url("<?php echo esc_url( $arcs_f . 'Manrope.woff2' . $arcs_ver ); ?>") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Caviar Dreams";src:url("<?php echo esc_url( $arcs_f . 'CaviarDreams-Regular.woff2' . $arcs_ver ); ?>") format("woff2");font-weight:400;font-display:swap}
-:root{--cream:<?php echo esc_attr( $arcs_c['cream'] ); ?>;--soft:<?php echo esc_attr( $arcs_c['soft'] ); ?>;--brown:<?php echo esc_attr( $arcs_c['brown'] ); ?>;--brown-soft:<?php echo esc_attr( $arcs_c['brownsoft'] ); ?>;--gold:<?php echo esc_attr( $arcs_c['gold'] ); ?>;--line:<?php echo esc_attr( $arcs_c['line'] ); ?>;--burgundy:<?php echo esc_attr( $arcs_c['burgundy'] ); ?>}
+:root{--deep:<?php echo esc_attr( arcs_color( 'cream-deep', '#e7dcd3' ) ); ?>;--cream:<?php echo esc_attr( $arcs_c['cream'] ); ?>;--soft:<?php echo esc_attr( $arcs_c['soft'] ); ?>;--brown:<?php echo esc_attr( $arcs_c['brown'] ); ?>;--brown-soft:<?php echo esc_attr( $arcs_c['brownsoft'] ); ?>;--gold:<?php echo esc_attr( $arcs_c['gold'] ); ?>;--line:<?php echo esc_attr( $arcs_c['line'] ); ?>;--burgundy:<?php echo esc_attr( $arcs_c['burgundy'] ); ?>}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--soft);color:var(--brown);font-family:"Manrope",system-ui,sans-serif;font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -93,12 +104,43 @@ h1{margin:1.1rem 0 0;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;fon
 @media (min-width:768px){.cs{margin:1.25rem;border-radius:32px;padding:3.5rem 3rem 2rem}.cs::before{inset:1.25rem;border-radius:22px}.cs-logo img{height:11.5rem}.cs-tag{font-size:.7rem}}
 .up{opacity:0;transform:translateY(14px);animation:up 1.1s cubic-bezier(.22,.61,.36,1) forwards}
 .d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+.cs-count{display:flex;flex-direction:column;align-items:center;margin-top:2.2rem}
+.cs-count-l{font-size:.66rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--line)}
+.cs-units{display:flex;gap:.6rem;margin-top:.9rem}
+.cs-unit{display:flex;flex-direction:column;align-items:center;min-width:4.2rem;padding:.8rem .4rem .7rem;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:16px;background:var(--soft)}
+.cs-num{font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--brown)}
+.cs-unit small{margin-top:.45rem;font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brown-soft)}
+@media (min-width:768px){.cs-units{gap:.9rem}.cs-unit{min-width:5.6rem;padding:1rem .6rem .85rem}}
+.cs-main.is-legal{justify-content:flex-start;max-width:52rem}
+.cs-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem}
+.cs-top img{display:block;height:4.2rem;width:auto}
+.cs-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--brown-soft);transition:color .3s}
+.cs-back:hover{color:var(--burgundy)}
+<?php
+if ( $arcs_legal ) {
+	echo file_get_contents( ARCS_DIR . '/assets/legal.css' ); // phpcs:ignore -- the plugin's own static CSS
+}
+?>
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
 <div class="cs">
+<?php if ( $arcs_legal ) : ?>
+	<main class="cs-main is-legal" lang="<?php echo esc_attr( $lang ); ?>">
+		<div class="cs-top">
+			<a href="<?php echo esc_url( $arcs_home ); ?>" aria-label="<?php echo esc_attr( arcs_t( 'title', $lang ) ); ?>"><img src="<?php echo esc_url( ARCS_URL . 'assets/logo.png' . $arcs_ver ); ?>" width="624" height="624" alt="A.R. ASCENDANCY"></a>
+			<a class="cs-back" href="<?php echo esc_url( $arcs_home ); ?>"><span aria-hidden="true">←</span> <?php echo esc_html( arcs_t( 'back', $lang ) ); ?></a>
+		</div>
+		<?php
+		$GLOBALS['post'] = $arcs_legal; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		setup_postdata( $arcs_legal );
+		echo apply_filters( 'the_content', $arcs_legal->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- the page's own content
+		wp_reset_postdata();
+		?>
+	</main>
+<?php else : ?>
 	<main class="cs-main">
 		<div class="cs-logo up d1">
 			<img src="<?php echo esc_url( ARCS_URL . 'assets/logo.png' . $arcs_ver ); ?>" width="624" height="624" alt="A.R. ASCENDANCY">
@@ -108,6 +150,26 @@ h1{margin:1.1rem 0 0;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;fon
 		<h1 class="up d3"><?php echo esc_html( $arcs_headline ); ?></h1>
 		<?php if ( '' !== trim( $arcs_text ) ) : ?>
 			<p class="cs-text up d4"><?php echo nl2br( esc_html( $arcs_text ) ); // phpcs:ignore ?></p>
+		<?php endif; ?>
+		<?php if ( $arcs_left > 0 ) : ?>
+			<?php
+			$arcs_units = arcs_t( 'units', $lang );
+			$arcs_vals  = array( floor( $arcs_left / 86400 ), floor( $arcs_left % 86400 / 3600 ), floor( $arcs_left % 3600 / 60 ), $arcs_left % 60 );
+			?>
+			<div class="cs-count up d4" data-end="<?php echo esc_attr( $arcs_launch * 1000 ); ?>" data-reload="<?php echo $arcs_o['auto_off'] ? '1' : ''; ?>" role="timer" aria-label="<?php echo esc_attr( arcs_t( 'count', $lang ) . ' ' . wp_date( 'j.n.Y, H:i', $arcs_launch ) ); ?>">
+				<span class="cs-count-l"><?php echo esc_html( arcs_t( 'count', $lang ) ); ?></span>
+				<div class="cs-units" aria-hidden="true">
+					<?php foreach ( $arcs_units as $arcs_i => $arcs_u ) : ?>
+						<span class="cs-unit"><span class="cs-num"><?php echo esc_html( str_pad( (string) $arcs_vals[ $arcs_i ], 2, '0', STR_PAD_LEFT ) ); ?></span><small><?php echo esc_html( $arcs_u ); ?></small></span>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<script>
+			(function(){var c=document.querySelector(".cs-count");if(!c)return;var end=+c.getAttribute("data-end"),n=c.querySelectorAll(".cs-num"),done=false;
+			function p(v){return(v<10?"0":"")+v}
+			function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000));n[0].textContent=p(Math.floor(s/86400));n[1].textContent=p(Math.floor(s%86400/3600));n[2].textContent=p(Math.floor(s%3600/60));n[3].textContent=p(s%60);
+			if(!s&&!done){done=true;if(c.getAttribute("data-reload"))setTimeout(function(){location.reload()},3000);return}if(s)setTimeout(tick,1000-Date.now()%1000)}tick()})();
+			</script>
 		<?php endif; ?>
 		<div class="cs-contact up d5">
 			<?php if ( $arcs_mail ) : ?><a href="mailto:<?php echo esc_attr( $arcs_mail ); ?>"><?php echo esc_html( $arcs_mail ); ?></a><?php endif; ?>
@@ -138,9 +200,11 @@ h1{margin:1.1rem 0 0;font-family:"Bodoni Moda",Georgia,serif;font-weight:400;fon
 			</script>
 		<?php endif; ?>
 	</main>
+<?php endif; ?>
 	<footer class="cs-foot">
 		<?php if ( $arcs_imprint ) : ?><a href="<?php echo esc_url( $arcs_imprint ); ?>"><?php echo esc_html( arcs_t( 'imprint', $lang ) ); ?></a><?php endif; ?>
 		<?php if ( $arcs_privacy ) : ?><a href="<?php echo esc_url( $arcs_privacy ); ?>"><?php echo esc_html( arcs_t( 'privacy', $lang ) ); ?></a><?php endif; ?>
+		<?php if ( $arcs_login ) : ?><a href="<?php echo esc_url( $arcs_login ); ?>" rel="nofollow"><?php echo esc_html( arcs_t( 'login', $lang ) ); ?></a><?php endif; ?>
 		<?php if ( $arcs_switch ) : ?><a class="lang" href="<?php echo esc_url( $arcs_switch ); ?>" hreflang="<?php echo esc_attr( $arcs_other ); ?>" lang="<?php echo esc_attr( $arcs_other ); ?>"><?php echo esc_html( strtoupper( $arcs_other ) ); ?></a><?php endif; ?>
 	</footer>
 </div>

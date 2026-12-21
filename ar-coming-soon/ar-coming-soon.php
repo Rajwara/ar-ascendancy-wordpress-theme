@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       A.R. Coming Soon
- * Description:       „Coming soon“ page in the A.R. ASCENDANCY design. Switch it on and off under Settings → Coming Soon. Logged-in editors keep seeing the real website; Impressum and Datenschutz stay reachable.
- * Version:           1.0.0
+ * Description:       „Coming soon“ page in the A.R. ASCENDANCY design. Switch it on and off under Settings → Coming Soon. Logged-in editors keep seeing the real website; Impressum and Datenschutz stay readable inside the page. Optional countdown and login link.
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            PENAXIS
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ARCS_VERSION', '1.0.0' );
+define( 'ARCS_VERSION', '1.1.0' );
 define( 'ARCS_DIR', __DIR__ );
 define( 'ARCS_URL', plugin_dir_url( __FILE__ ) );
 define( 'ARCS_COOKIE', 'arcs_preview' );
@@ -29,6 +29,10 @@ function arcs_defaults() {
 		'text_en'     => 'The new A.R. ASCENDANCY website is on its way. Until then, you can reach me any time by e-mail or on LinkedIn.',
 		'newsletter'  => 0,
 		'key'         => '',
+		'launch'      => '',
+		'auto_off'    => 0,
+		'login'       => 1,
+		'login_url'   => '',
 	);
 }
 
@@ -37,8 +41,29 @@ function arcs_options() {
 	return wp_parse_args( is_array( $o ) ? $o : array(), arcs_defaults() );
 }
 
+/** Launch time as a timestamp (from the countdown setting, in the site's time zone), or 0. */
+function arcs_launch_ts() {
+	$v = arcs_options()['launch'];
+	if ( ! $v ) {
+		return 0;
+	}
+	$d = DateTime::createFromFormat( 'Y-m-d\\TH:i', $v, wp_timezone() );
+	return $d ? $d->getTimestamp() : 0;
+}
+
+/** Switched on, and (with "switch off automatically") the countdown has not run out yet. */
 function arcs_is_active() {
-	return (bool) arcs_options()['active'];
+	$o = arcs_options();
+	if ( ! $o['active'] ) {
+		return false;
+	}
+	$ts = arcs_launch_ts();
+	return ! ( $o['auto_off'] && $ts && time() >= $ts );
+}
+
+function arcs_login_url() {
+	$u = arcs_options()['login_url'];
+	return $u ? $u : wp_login_url();
 }
 
 /** The secret of the guest preview link (made once, can be renewed in the settings). */
@@ -75,6 +100,10 @@ function arcs_t( $key, $lang ) {
 			'imprint'  => 'Impressum',
 			'privacy'  => 'Datenschutz',
 			'title'    => 'Bald verfügbar',
+			'login'    => 'Anmelden',
+			'back'     => 'Zurück',
+			'units'    => array( 'Tage', 'Stunden', 'Minuten', 'Sekunden' ),
+			'count'    => 'Noch',
 			'nl_title' => 'Erfahre zuerst, wenn es so weit ist.',
 		),
 		'en' => array(
@@ -83,6 +112,10 @@ function arcs_t( $key, $lang ) {
 			'imprint'  => 'Legal notice',
 			'privacy'  => 'Privacy',
 			'title'    => 'Coming soon',
+			'login'    => 'Log in',
+			'back'     => 'Back',
+			'units'    => array( 'Days', 'Hours', 'Minutes', 'Seconds' ),
+			'count'    => 'Launching in',
 			'nl_title' => 'Be the first to know when it is ready.',
 		),
 	);
@@ -156,9 +189,6 @@ function arcs_applies() {
 	if ( current_user_can( 'edit_posts' ) || arcs_has_preview() || is_robots() || is_favicon() ) {
 		return false;
 	}
-	if ( is_singular() && in_array( (int) get_queried_object_id(), arcs_open_page_ids(), true ) ) {
-		return false;
-	}
 	return (bool) apply_filters( 'arcs_applies', true );
 }
 
@@ -168,16 +198,65 @@ add_action(
 		if ( ! arcs_applies() ) {
 			return;
 		}
-		/* 503 + Retry-After: search engines treat the site as "back soon" and keep nothing of this page */
-		status_header( 503 );
-		header( 'Retry-After: 86400' );
-		nocache_headers();
-		$lang = arcs_lang();
+		arcs_no_store();
+		$lang       = arcs_lang();
+		$arcs_legal = null;
+		/* Impressum and Datenschutz stay readable (required in Germany), but inside this page's own frame:
+		   no site menu, so nothing leads on to the rest of the website */
+		if ( is_singular() && in_array( (int) get_queried_object_id(), arcs_open_page_ids(), true ) ) {
+			$arcs_legal = get_queried_object();
+			status_header( 200 );
+		} else {
+			/* 503 + Retry-After: search engines treat the site as "back soon" and keep nothing of this page */
+			$ts = arcs_launch_ts();
+			status_header( 503 );
+			header( 'Retry-After: ' . ( $ts > time() ? max( 600, $ts - time() ) : 86400 ) );
+		}
 		include ARCS_DIR . '/template.php';
 		exit;
 	},
 	0
 );
+
+/** Never keep this page in a cache (browser, server or caching plugin): switching on and off works at once. */
+function arcs_no_store() {
+	foreach ( array( 'DONOTCACHEPAGE', 'DONOTCACHEOBJECT', 'DONOTCDN' ) as $c ) {
+		if ( ! defined( $c ) ) {
+			define( $c, true );
+		}
+	}
+	nocache_headers();
+	header( 'Cache-Control: no-cache, no-store, must-revalidate, max-age=0, private', true );
+}
+
+/**
+ * Switching on or off (or any change): empty the page caches, so no visitor gets a stored copy of the
+ * old state. Covers WordPress's own object cache and the common caching plugins, where installed.
+ */
+function arcs_purge_caches() {
+	wp_cache_flush();
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache(); // WP Super Cache
+	}
+	if ( function_exists( 'w3tc_flush_all' ) ) {
+		w3tc_flush_all(); // W3 Total Cache
+	}
+	if ( function_exists( 'rocket_clean_domain' ) ) {
+		rocket_clean_domain(); // WP Rocket
+	}
+	if ( has_action( 'litespeed_purge_all' ) ) {
+		do_action( 'litespeed_purge_all' ); // LiteSpeed Cache
+	}
+	if ( class_exists( 'autoptimizeCache' ) && method_exists( 'autoptimizeCache', 'clearall' ) ) {
+		autoptimizeCache::clearall();
+	}
+	if ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+		sg_cachepress_purge_cache();
+	}
+	do_action( 'arcs_purge_caches' );
+}
+add_action( 'update_option_arcs_options', 'arcs_purge_caches' );
+add_action( 'add_option_arcs_options', 'arcs_purge_caches' );
 
 /* Logged-in editors: a clear mark in the admin bar while the page is on */
 add_action(
@@ -235,6 +314,10 @@ function arcs_sanitize( $in ) {
 	$out = array(
 		'active'     => empty( $in['active'] ) ? 0 : 1,
 		'newsletter' => empty( $in['newsletter'] ) ? 0 : 1,
+		'auto_off'   => empty( $in['auto_off'] ) ? 0 : 1,
+		'login'      => empty( $in['login'] ) ? 0 : 1,
+		'login_url'  => isset( $in['login_url'] ) ? esc_url_raw( trim( $in['login_url'] ) ) : $old['login_url'],
+		'launch'     => ( isset( $in['launch'] ) && preg_match( '/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$/', $in['launch'] ) ) ? $in['launch'] : ( isset( $in['launch'] ) ? '' : $old['launch'] ),
 		'key'        => ! empty( $in['new_key'] ) ? wp_generate_password( 20, false ) : ( isset( $in['key'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', (string) $in['key'] ) : $old['key'] ),
 	);
 	foreach ( array( 'headline_de', 'headline_en' ) as $k ) {
@@ -258,7 +341,7 @@ function arcs_settings_page() {
 		<h1>Coming Soon</h1>
 		<p>Solange die Seite eingeschaltet ist, sehen Besucher nur die „Bald verfügbar“-Seite im Design von A.R. ASCENDANCY.
 		Wer im WordPress angemeldet ist (Redakteur oder Administrator), sieht weiterhin die ganze Website.
-		Impressum und Datenschutz bleiben für alle erreichbar.</p>
+		Impressum und Datenschutz bleiben für alle lesbar, aber im Rahmen der Coming-Soon-Seite, ohne Menü zur übrigen Website.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'arcs' ); ?>
 			<table class="form-table" role="presentation">
@@ -294,6 +377,21 @@ function arcs_settings_page() {
 							<p class="description">Nur mit dem Theme A.R. ASCENDANCY verfügbar.</p>
 						<?php endif; ?>
 					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="arcs-launch">Countdown bis</label></th>
+					<td><input id="arcs-launch" type="datetime-local" name="<?php echo esc_attr( $name ); ?>[launch]" value="<?php echo esc_attr( $o['launch'] ); ?>"/>
+					<button type="button" class="button" onclick="document.getElementById('arcs-launch').value='<?php echo esc_js( wp_date( 'Y-m-d\\TH:i', time() + DAY_IN_SECONDS ) ); ?>'">In 24 Stunden</button>
+					<button type="button" class="button-link" onclick="document.getElementById('arcs-launch').value=''">Kein Countdown</button>
+					<p class="description">Zeigt Besuchern Tage, Stunden, Minuten und Sekunden bis zu diesem Zeitpunkt (Zeitzone der Website: <?php echo esc_html( wp_timezone_string() ); ?>, siehe Einstellungen → Allgemein). Leer lassen für keinen Countdown.</p>
+					<?php if ( arcs_launch_ts() && arcs_launch_ts() <= time() ) : ?><p class="description" style="color:#b32d2e">Dieser Zeitpunkt ist schon vorbei: Besucher sehen keinen Countdown mehr.</p><?php endif; ?>
+					<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[auto_off]" value="1" <?php checked( $o['auto_off'] ); ?>/> Wenn der Countdown abgelaufen ist, die Coming-Soon-Seite automatisch ausschalten (die Website geht dann von selbst online)</label></td>
+				</tr>
+				<tr>
+					<th scope="row">Login-Link</th>
+					<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[login]" value="1" <?php checked( $o['login'] ); ?>/> „Anmelden“-Link unten auf der Seite zeigen</label>
+					<p><input type="url" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[login_url]" value="<?php echo esc_attr( $o['login_url'] ); ?>" placeholder="<?php echo esc_attr( wp_login_url() ); ?>"/></p>
+					<p class="description">Leer lassen für die normale WordPress-Anmeldung. Nur ausfüllen, wenn die Login-Adresse geändert wurde (z. B. mit einem Sicherheits-Plugin).</p></td>
 				</tr>
 				<tr>
 					<th scope="row">Vorschau-Link für Gäste</th>
