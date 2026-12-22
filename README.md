@@ -111,8 +111,7 @@ Writing blog articles:
 
 ## 4. For developers
 
-Changes in 1.3.2 (client): "Berlin" removed from the SEO descriptions of the 1:1 page, Impressum and Datenschutz
-(DE + EN) and from the footer line. The About story ("Berlin 2023") and the place under the e-mail stay.
+Changes in 1.3.3: 1.3.2 undone ("Berlin" stays in all descriptions and the footer line, as before).
 
 Changes in 1.3.1: the client's German SEO changes mirrored in English (About "storytelling", blog page, first article).
 
