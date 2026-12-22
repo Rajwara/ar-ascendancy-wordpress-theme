@@ -2468,9 +2468,19 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
   .haltung-bg.phone-fill::after { background: linear-gradient(to bottom, transparent 85%, var(--color-cream-soft) 100%); }
 }
 
-/* "Ready for your new reality?" card on phones (feedback 22 Dec): the same photo fills the whole card from the top,
-   so her whole face shows and there is no empty strip; the heading starts below her chin, not across her face. */
+/* "Ready for your new reality?" card on phones (client, 23 Dec: like the Friday version, text never on her face):
+   the photo is sized by the card's width only, so her face sits in the same place on every phone (head at the top,
+   chin at about 55% of the card's width down); the heading always starts below her chin, and its size follows the
+   card's width. On narrow phones the card can be taller than the photo: its lower edge then fades softly into the
+   card. --cw = the card's width (the wrapper has 1rem each side); 0.909 = the phone photo's height/width. */
 @media (max-width: 639.98px) {
-  .haltung-bg.on-band img { object-position: center top; }
-  .cta-card > .haltung-bg.on-band + div { padding-top: calc((100vw - 2rem) * 0.8); padding-bottom: 2.5rem; gap: 1.5rem; }
+  .cta-card:has(> .haltung-bg.on-band) { --cw: calc(100vw - 2rem); }
+  .haltung-bg.on-band picture { height: 100%; }
+  .haltung-bg.on-band img {
+    height: calc(var(--cw) * 0.909); object-fit: cover; object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  }
+  .cta-card > .haltung-bg.on-band + div { gap: 1rem; padding-top: calc(var(--cw) * 0.6); padding-bottom: 1.5rem; }
+  .cta-card > .haltung-bg.on-band + div .display { font-size: clamp(1.4rem, calc(var(--cw) * 0.075), 2.15rem); }
 }

@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.8 (client, 23 Dec): "Ready for your new reality?" card on phones like the Friday version: her face
+at the top, the heading always below her chin on every phone, heading size follows the screen width.
+
 Changes in 1.2.7 (client feedback, 23 Dec): "Her Ascendancy" back under the slogan (1.2.6 undone); Speaking photo
 back to the original; 1:1 page on phones text first again; pain points on phones: her photo whole at the top, the
 canvas below it, no overlap; English Clarity Mirror text keeps "It supports" together; SEO descriptions for About
