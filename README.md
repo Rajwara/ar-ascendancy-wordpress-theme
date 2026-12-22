@@ -111,6 +111,8 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.3.1: the client's German SEO changes mirrored in English (About "storytelling", blog page, first article).
+
 Changes in 1.3.0 (client, 23 Dec): new SEO description for the German blog page ("Blog von Alina Rogall: …").
 
 Changes in 1.2.9 (client, 23 Dec): the homepage card on phones uses the uncropped original of the vest photo,
