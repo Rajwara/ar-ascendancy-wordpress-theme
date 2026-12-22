@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.9 (client, 23 Dec): the homepage card on phones uses the uncropped original of the vest photo,
+exactly as in the Friday version (face at the top, vest and bag below), with the heading below her chin on every phone.
+
 Changes in 1.2.8 (client, 23 Dec): "Ready for your new reality?" card on phones like the Friday version: her face
 at the top, the heading always below her chin on every phone, heading size follows the screen width.
 

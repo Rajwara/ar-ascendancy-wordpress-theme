@@ -2468,19 +2468,17 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
   .haltung-bg.phone-fill::after { background: linear-gradient(to bottom, transparent 85%, var(--color-cream-soft) 100%); }
 }
 
-/* "Ready for your new reality?" card on phones (client, 23 Dec: like the Friday version, text never on her face):
-   the photo is sized by the card's width only, so her face sits in the same place on every phone (head at the top,
-   chin at about 55% of the card's width down); the heading always starts below her chin, and its size follows the
-   card's width. On narrow phones the card can be taller than the photo: its lower edge then fades softly into the
-   card. --cw = the card's width (the wrapper has 1rem each side); 0.909 = the phone photo's height/width. */
+/* "Ready for your new reality?" card on phones (client, 23 Dec: the Friday version, text never on her face):
+   the uncropped portrait at the card's full width, its window starting at 26% of the width (her forehead), so every
+   phone shows the same picture: face at the top, vest and bag below. The heading starts just below her chin and its
+   size follows the card's width. --cw = the card's width (the wrapper has 1rem each side); 1.333 = height/width. */
 @media (max-width: 639.98px) {
-  .cta-card:has(> .haltung-bg.on-band) { --cw: calc(100vw - 2rem); }
-  .haltung-bg.on-band picture { height: 100%; }
+  .cta-card:has(> .haltung-bg.on-band) { --cw: calc(100vw - 2rem); min-height: calc(var(--cw) * 0.8); }
+  .haltung-bg.on-band picture { position: relative; height: 100%; overflow: hidden; }
   .haltung-bg.on-band img {
-    height: calc(var(--cw) * 0.909); object-fit: cover; object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    position: absolute; left: 0; top: calc(var(--cw) * -0.26);
+    width: 100%; height: calc(var(--cw) * 1.333); max-width: none; object-fit: cover;
   }
-  .cta-card > .haltung-bg.on-band + div { gap: 1rem; padding-top: calc(var(--cw) * 0.6); padding-bottom: 1.5rem; }
+  .cta-card > .haltung-bg.on-band + div { gap: 1.25rem; padding-top: calc(var(--cw) * 0.25); padding-bottom: 2rem; }
   .cta-card > .haltung-bg.on-band + div .display { font-size: clamp(1.4rem, calc(var(--cw) * 0.075), 2.15rem); }
 }
