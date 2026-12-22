@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.4: on phones the "Ready for your new reality?" card on the homepage shows Alina's photo at the top
+with her whole face free, and the heading starts below her chin. Desktop unchanged.
+
 Changes in 1.2.3 (client feedback, 22 Dec): 1:1 page – Clarity Mirror and Priority Support Slot headings in the
 same type as "Investition" (no more Caviar Dreams); "24 Std.", "Montag-Freitag", "angegebenen Geschäftszeiten" and
 the English equivalents in bold; Alina's new English texts for both tools; on phones two line breaks in the German
