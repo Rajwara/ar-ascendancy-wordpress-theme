@@ -111,6 +111,11 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.7 (client feedback, 23 Dec): "Her Ascendancy" back under the slogan (1.2.6 undone); Speaking photo
+back to the original; 1:1 page on phones text first again; pain points on phones: her photo whole at the top, the
+canvas below it, no overlap; English Clarity Mirror text keeps "It supports" together; SEO descriptions for About
+("Storytelling") and the first blog article ("(kurze) Auszeiten"). Run A.R. Setup with "overwrite" after updating.
+
 Changes in 1.2.6: homepage, "Her Ascendancy" moved out of the text column and centred on its own above
 "Ready to meet the standard?" (DE/EN). Run A.R. Setup with "overwrite" after updating.
 

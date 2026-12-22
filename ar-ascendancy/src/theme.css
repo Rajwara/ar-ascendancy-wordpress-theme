@@ -2447,23 +2447,25 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
    Bold words in the box texts, e.g. "24 Std." */
 .plan-small strong { font-weight: 600; color: var(--color-brown); }
 
-/* 1:1 page, pain points on phones (client, 22 Dec): her photo alone fills the whole section, the way the canvas
-   fills the gain points; no second (canvas) picture under it. The canvas layer stays in the content, hidden. */
+/* 1:1 page, pain points on phones (client, 23 Dec): her photo whole at the top (hair from behind and the gold balls
+   on her sleeve stay in), the canvas fills the rest of the section below it. The two only meet in a soft seam:
+   nothing lies over her photo. 125vw = the photo's height at full width (4:5). */
 .haltung-bg.phone-fill { display: none; }
 @media (max-width: 639.98px) {
-  .haltung-bg.phone-top picture { height: 100%; }
+  .haltung-bg.phone-top picture { height: auto; }
   .haltung-bg.phone-top img {
-    height: 100%; aspect-ratio: auto; object-position: 28% 40%;
-    -webkit-mask-image: none; mask-image: none;
+    height: auto; aspect-ratio: 4 / 5; object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
-  .haltung-bg.phone-top::after {
-    background: linear-gradient(to bottom, var(--color-cream-soft) 0%, transparent 8%, transparent 92%, var(--color-cream-soft) 100%);
+  .haltung-bg.phone-top::after { background: linear-gradient(to bottom, var(--color-cream-soft) 0, transparent 3.5rem); }
+  .haltung-bg.phone-fill { display: block; top: calc(125vw - 4.5rem); }
+  .haltung-bg.phone-fill img {
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 4.5rem);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 4.5rem);
   }
-}
-
-/* 1:1 page on phones and small tablets (client, 22 Dec): the photo first, then the text, as on the homepage */
-@media (max-width: 767.98px) {
-  .hero-copy + .img-reveal:has(.arch-wrap) { order: -1; }
+  .haltung-bg.phone-fill::after { background: linear-gradient(to bottom, transparent 85%, var(--color-cream-soft) 100%); }
 }
 
 /* "Ready for your new reality?" card on phones (feedback 22 Dec): the same photo fills the whole card from the top,
