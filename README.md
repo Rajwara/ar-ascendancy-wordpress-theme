@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.6: homepage, "Her Ascendancy" moved out of the text column and centred on its own above
+"Ready to meet the standard?" (DE/EN). Run A.R. Setup with "overwrite" after updating.
+
 Changes in 1.2.5: on phones the same photo fills the whole "Ready for your new reality?" card from the top, without
 the empty strip of 1.2.4.
 
