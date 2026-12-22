@@ -2466,14 +2466,9 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
   .hero-copy + .img-reveal:has(.arch-wrap) { order: -1; }
 }
 
-/* "Ready for your new reality?" card on phones (feedback 22 Dec): the photo stands at the top in its own
-   proportions so her whole face shows, and the heading starts below her chin instead of across her face. */
+/* "Ready for your new reality?" card on phones (feedback 22 Dec): the same photo fills the whole card from the top,
+   so her whole face shows and there is no empty strip; the heading starts below her chin, not across her face. */
 @media (max-width: 639.98px) {
-  .haltung-bg.on-band picture { height: auto; }
-  .haltung-bg.on-band img {
-    height: auto; aspect-ratio: 1320 / 1200; object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-  }
-  .cta-card > .haltung-bg.on-band + div { padding-top: calc((100vw - 2rem) * 0.5); }
+  .haltung-bg.on-band img { object-position: center top; }
+  .cta-card > .haltung-bg.on-band + div { padding-top: calc((100vw - 2rem) * 0.8); padding-bottom: 2.5rem; gap: 1.5rem; }
 }

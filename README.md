@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.5: on phones the same photo fills the whole "Ready for your new reality?" card from the top, without
+the empty strip of 1.2.4.
+
 Changes in 1.2.4: on phones the "Ready for your new reality?" card on the homepage shows Alina's photo at the top
 with her whole face free, and the heading starts below her chin. Desktop unchanged.
 
