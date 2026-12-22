@@ -67,8 +67,8 @@ function ara_webp_make( $id, $meta = null, $deadline = 0 ) {
 	$made = 0;
 	foreach ( ara_webp_files( $id, $meta ) as $src ) {
 		$dest = $src . '.webp';
-		if ( file_exists( $dest ) || ! file_exists( $src ) ) {
-			continue;
+		if ( ! file_exists( $src ) || ( file_exists( $dest ) && filemtime( $dest ) >= filemtime( $src ) ) ) {
+			continue; // copy is up to date (a replaced original, e.g. a refreshed photo, gets a new one)
 		}
 		if ( $deadline && microtime( true ) > $deadline ) {
 			return -1;

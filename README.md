@@ -111,6 +111,13 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.2.3 (client feedback, 22 Dec): 1:1 page – Clarity Mirror and Priority Support Slot headings in the
+same type as "Investition" (no more Caviar Dreams); "24 Std.", "Montag-Freitag", "angegebenen Geschäftszeiten" and
+the English equivalents in bold; Alina's new English texts for both tools; on phones two line breaks in the German
+Clarity Mirror text, the photo before the text at the top of the page, and her photo alone filling the pain points
+section. Homepage – the Speaking photo slightly warmer. WebP copies are renewed when an original is replaced.
+Run A.R. Setup with "overwrite" after updating, so the page texts and the Speaking photo are refreshed.
+
 Changes in 1.2.2 (speed, `inc/webp.php`): every JPEG/PNG in the media library gets a WebP copy next to it
 (`name.jpg.webp`, about 35-40 % smaller at the same look), made on upload/edit and for existing pictures by
 A.R. Setup (re-run it once after updating; in portions if the server is slow). The site serves the copies by
