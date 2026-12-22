@@ -111,6 +111,8 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.3.0 (client, 23 Dec): new SEO description for the German blog page ("Blog von Alina Rogall: …").
+
 Changes in 1.2.9 (client, 23 Dec): the homepage card on phones uses the uncropped original of the vest photo,
 exactly as in the Friday version (face at the top, vest and bag below), with the heading below her chin on every phone.
 
