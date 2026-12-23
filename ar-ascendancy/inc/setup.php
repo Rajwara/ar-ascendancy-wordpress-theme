@@ -237,23 +237,19 @@ add_filter(
 );
 
 /*
- * Favicon / app icon: the brand icon in assets/images (gold monogram on brown) whenever no Site Icon of her own
- * is set under Customize → Site Identity. WordPress then prints the tab icon, the Apple touch icon and the
- * Android icon itself, and answers /favicon.ico with it. An icon she chooses in the Customizer replaces it.
- * The browser tab icons (32 and 192 px) carry a thin gold edge: Safari in dark mode puts a white frame behind
- * tab icons it finds too dark for its tab bar, and the edge keeps the icon apart from the bar without it.
- * The Apple touch icon (180) and the larger sizes stay the plain brown tile.
+ * Favicon / app icon: the brand icon in assets/images (gold monogram on brown) whenever no Site Icon is set
+ * under Customize → Site Identity. WordPress then prints the tab icon, the Apple touch icon and the Android
+ * icon itself, and answers /favicon.ico with it. An icon chosen in the Customizer replaces it.
  */
 add_filter(
 	'get_site_icon_url',
 	function ( $url, $size ) {
-		// a Site Icon she chose herself wins; the brand icon A.R. Setup imported (or none) gets the theme files
-		$id = (int) get_option( 'site_icon' );
-		if ( $id && wp_attachment_is_image( $id ) && 'site-icon.png' !== get_post_meta( $id, '_ara_source', true ) ) {
+		// a Site Icon chosen in the Customizer wins (WordPress may pass its own logo as a default when none is set)
+		if ( get_option( 'site_icon' ) && wp_attachment_is_image( (int) get_option( 'site_icon' ) ) ) {
 			return $url;
 		}
-		$file = 32 >= $size ? 'site-icon-rim-32.png' : ( 180 === (int) $size ? 'site-icon-180.png' : ( 192 >= $size ? 'site-icon-rim-192.png' : 'site-icon.png' ) );
-		return ARA_URI . '/assets/images/' . $file . '?v=' . ARA_VERSION;
+		$file = $size <= 32 ? 'site-icon-32.png' : ( $size <= 180 ? 'site-icon-180.png' : ( $size <= 192 ? 'site-icon-192.png' : 'site-icon.png' ) );
+		return ARA_URI . '/assets/images/' . $file;
 	},
 	10,
 	2

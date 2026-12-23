@@ -111,9 +111,8 @@ Writing blog articles:
 
 ## 4. For developers
 
-Changes in 1.3.4: favicon in Safari. Safari in dark mode put a white frame around the brown tab icon (it does this for
-tab icons it finds too dark for its tab bar). The tab icons (32 and 192 px) now have a thin gold edge, so Safari leaves
-them as they are; the Apple touch icon and the larger icon sizes are unchanged. No A.R. Setup run needed.
+Changes in 1.3.5: 1.3.4 undone. The gold edge did not stop Safari's white frame in dark mode (Safari frames dark
+tab icons whatever their outline), so the favicon is the plain brown tile again, exactly as before 1.3.4.
 
 Changes in 1.3.3: 1.3.2 undone ("Berlin" stays in all descriptions and the footer line, as before).
 
