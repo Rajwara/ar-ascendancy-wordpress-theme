@@ -177,3 +177,27 @@ add_filter(
 	},
 	99
 );
+
+/*
+ * Google Search Console verification file, without uploading anything: the site answers
+ * /googleae0531594a06921d.html with the line Google expects, also while the Coming Soon page is on.
+ * Only this one file name: any other name stays a normal 404, so no one else can verify the site.
+ * Remove the name only if the property is verified another way (DNS) and Google no longer needs it.
+ */
+add_action(
+	'init',
+	function () {
+		$files = array( 'googleae0531594a06921d.html' );
+		$path  = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH );
+		$base  = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$name  = ltrim( substr( $path, strlen( rtrim( $base, '/' ) ) ), '/' );
+		if ( in_array( $name, $files, true ) ) {
+			status_header( 200 );
+			header( 'Content-Type: text/html; charset=utf-8' );
+			header( 'Cache-Control: no-cache' );
+			echo 'google-site-verification: ' . esc_html( $name );
+			exit;
+		}
+	},
+	0
+);

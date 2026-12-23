@@ -111,6 +111,9 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.3.8: Google Search Console verification without uploading a file: the site answers
+/googleae0531594a06921d.html (only that name) with Google's verification line, also behind the Coming Soon page.
+
 Changes in 1.3.7: 1.3.6 undone (client): "Her Ascendancy" centred under the claim again, as before 1.3.6.
 
 Changes in 1.3.5: 1.3.4 undone. The gold edge did not stop Safari's white frame in dark mode (Safari frames dark
