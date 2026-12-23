@@ -111,8 +111,7 @@ Writing blog articles:
 
 ## 4. For developers
 
-Changes in 1.3.6: homepage, "Her Ascendancy" under the claim sits in the middle of the text column on tablet and
-desktop (the claim stays left); phones unchanged. No A.R. Setup run needed.
+Changes in 1.3.7: 1.3.6 undone (client): "Her Ascendancy" centred under the claim again, as before 1.3.6.
 
 Changes in 1.3.5: 1.3.4 undone. The gold edge did not stop Safari's white frame in dark mode (Safari frames dark
 tab icons whatever their outline), so the favicon is the plain brown tile again, exactly as before 1.3.4.

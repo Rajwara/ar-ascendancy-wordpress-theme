@@ -2282,8 +2282,6 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
 /* "Her Ascendancy" centred under the claim at the top of the homepage */
 .hero-sign { display: inline-flex; flex-direction: column; max-width: 100%; }
 .hero-sign .script { text-align: center; }
-/* client, 23 Dec: on desktop and tablet "Her Ascendancy" sits in the middle of the text column (the claim stays left) */
-@media (min-width: 768px) { .hero-sign { display: flex; width: 100%; } }
 /* Newsletter button in her burgundy with white text; the champagne button stays for Speaking */
 .btn-burgundy { background: var(--color-burgundy); border-color: var(--color-burgundy); color: #fff; }
 .btn-burgundy::before { background: var(--color-brown); }
