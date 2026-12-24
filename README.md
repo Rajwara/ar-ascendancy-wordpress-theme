@@ -111,6 +111,11 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.4.2: privacy policy approved by Alina: the draft note at the top and the four "Ergänzt von PENAXIS ·
+bitte prüfen" / "Added by PENAXIS · please review" lines (sections 6 to 9) removed in DE and EN. The article
+"Zwischen zwei Realitäten" is on hold ("hold" in manifest.json): A.R. Setup neither creates nor changes it until
+it is approved; remove "hold" to bring it back.
+
 Changes in 1.4.1: blog article per Alina's feedback of 24 Dec: her explanation paragraph (summer without money,
 Jobcenter), "No way!" and "Exactly." removed (they were notes, not article text); CLARITY · DECISION · ASCENT centred.
 Run A.R. Setup with "overwrite".

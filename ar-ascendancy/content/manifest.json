@@ -115,7 +115,8 @@
       "alt": "Alina Rogall über berufliche Veränderung und Neuanfang",
       "publish": "2026-12-25 14:00:00",
       "words": 1397,
-      "excerpt": "Ich weiß, wie es ist, eine vertraute Realität zu verlassen, bevor die nächste vollständig sichtbar ist. Es gibt Phasen im Leben, in denen du erkennst, dass das Leben, das du dir aufgebaut hast, nicht mehr widerspiegelt, wer du bist oder wohin du möchtest."
+      "excerpt": "Ich weiß, wie es ist, eine vertraute Realität zu verlassen, bevor die nächste vollständig sichtbar ist. Es gibt Phasen im Leben, in denen du erkennst, dass das Leben, das du dir aufgebaut hast, nicht mehr widerspiegelt, wer du bist oder wohin du möchtest.",
+      "hold": true
     },
     "post2-en": {
       "key": "post2-en",
@@ -128,7 +129,8 @@
       "alt": "Alina Rogall on career transition and new beginnings",
       "publish": "2026-12-25 14:00:00",
       "words": 1387,
-      "excerpt": "I know what it’s like to leave a familiar reality before the next one is fully visible. There are periods in life when you realise that the life you have built no longer reflects who you are or where you want to go."
+      "excerpt": "I know what it’s like to leave a familiar reality before the next one is fully visible. There are periods in life when you realise that the life you have built no longer reflects who you are or where you want to go.",
+      "hold": true
     }
   },
   "blogs": {

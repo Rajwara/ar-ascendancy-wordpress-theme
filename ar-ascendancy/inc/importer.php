@@ -124,6 +124,10 @@ function ara_run_import( $overwrite = false ) {
 		}
 	}
 	foreach ( ara_import_posts() as $key => $slug ) {
+		// an article on hold (not yet approved) is neither created nor changed
+		if ( ! empty( $manifest['posts'][ $key ]['hold'] ) ) {
+			continue;
+		}
 		$id = ara_import_find( $key, 'post' );
 		if ( ! $id ) {
 			// an article with a publishing time still ahead is scheduled: WordPress publishes it then by itself
@@ -152,6 +156,9 @@ function ara_run_import( $overwrite = false ) {
 
 	if ( $pll ) {
 		foreach ( array( 'home', 'offers', 'about', 'blog', 'legal', 'privacy', 'post', 'post2' ) as $base ) {
+			if ( empty( $ids[ "{$base}-de" ] ) || empty( $ids[ "{$base}-en" ] ) ) {
+				continue;
+			}
 			pll_save_post_translations(
 				array(
 					'de' => $ids[ "{$base}-de" ],
@@ -226,6 +233,9 @@ function ara_run_import( $overwrite = false ) {
 		update_post_meta( $ids[ $key ], 'rank_math_description', $info['description'] );
 	}
 	foreach ( $manifest['posts'] as $key => $info ) {
+		if ( ! empty( $info['hold'] ) ) {
+			continue;
+		}
 		$id = $ids[ $key ];
 		if ( ! $overwrite && empty( $created[ $key ] ) ) {
 			continue;
