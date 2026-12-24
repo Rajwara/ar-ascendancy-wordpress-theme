@@ -111,6 +111,11 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.4.0: the article "Zwischen zwei Realitäten" / "Between two realities" with Alina's corrections (DE first,
+then the English translation, from Akram's updated file of 24 Dec): new passages, her standards paragraph, CLARITY ·
+DECISION · ASCENT, the signature "Xo, Alina." in her script and burgundy, new meta descriptions, "persönliche
+Veränderung" / "personal transition" as second focus keyword. Run A.R. Setup with "overwrite" to replace the text.
+
 Changes in 1.3.9: second blog article (DE/EN), "Zwischen zwei Realitäten" / "Between two realities", with its SEO title,
 description and focus keyword, scheduled for Friday 25 Dec 2026, 14:00 (site time zone); WordPress publishes it then by
 itself. Its photo follows (the importer leaves articles without a photo file alone). Design buttons inside articles keep
