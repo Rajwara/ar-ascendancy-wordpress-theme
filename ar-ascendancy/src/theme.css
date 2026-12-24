@@ -2492,3 +2492,4 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
 /* Signature at the end of an article ("Xo, Alina."): her script and burgundy, as "Her Ascendancy" on the homepage */
 .post-body p.post-sign { font-family: var(--font-pinyon); font-size: 2.2rem; line-height: 1.2; color: var(--color-burgundy); margin-top: 1.6rem; }
 @media (min-width: 1024px) { .post-body p.post-sign { font-size: 2.4rem; } }
+.post-body p.post-motto { text-align: center; }

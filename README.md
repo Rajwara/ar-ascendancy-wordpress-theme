@@ -111,6 +111,10 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.4.1: blog article per Alina's feedback of 24 Dec: her explanation paragraph (summer without money,
+Jobcenter), "No way!" and "Exactly." removed (they were notes, not article text); CLARITY · DECISION · ASCENT centred.
+Run A.R. Setup with "overwrite".
+
 Changes in 1.4.0: the article "Zwischen zwei Realitäten" / "Between two realities" with Alina's corrections (DE first,
 then the English translation, from Akram's updated file of 24 Dec): new passages, her standards paragraph, CLARITY ·
 DECISION · ASCENT, the signature "Xo, Alina." in her script and burgundy, new meta descriptions, "persönliche
