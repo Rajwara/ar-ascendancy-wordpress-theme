@@ -38,6 +38,8 @@ function ara_import_posts() {
 	return array(
 		'post-de' => 'nach-dem-urlaub-wieder-erschoepft',
 		'post-en' => 'why-rest-is-not-enough',
+		'post2-de' => 'berufliche-veraenderung-zwischen-zwei-realitaeten',
+		'post2-en' => 'career-transition-between-two-realities',
 	);
 }
 
@@ -124,14 +126,20 @@ function ara_run_import( $overwrite = false ) {
 	foreach ( ara_import_posts() as $key => $slug ) {
 		$id = ara_import_find( $key, 'post' );
 		if ( ! $id ) {
-			$id = wp_insert_post(
-				array(
-					'post_type'   => 'post',
-					'post_status' => 'publish',
-					'post_title'  => $manifest['posts'][ $key ]['title'],
-					'post_name'   => $slug,
-				)
+			// an article with a publishing time still ahead is scheduled: WordPress publishes it then by itself
+			$when = $manifest['posts'][ $key ]['publish'] ?? '';
+			$ts   = $when ? strtotime( $when . ' ' . wp_timezone_string() ) : 0;
+			$args = array(
+				'post_type'   => 'post',
+				'post_status' => $ts && $ts > time() ? 'future' : 'publish',
+				'post_title'  => $manifest['posts'][ $key ]['title'],
+				'post_name'   => $slug,
 			);
+			if ( $when ) {
+				$args['post_date']     = $when;
+				$args['post_date_gmt'] = get_gmt_from_date( $when );
+			}
+			$id = wp_insert_post( $args );
 			update_post_meta( $id, '_ara_key', $key );
 			$created[ $key ] = true;
 		}
@@ -143,7 +151,7 @@ function ara_run_import( $overwrite = false ) {
 	update_option( 'ara_pages', $ids );
 
 	if ( $pll ) {
-		foreach ( array( 'home', 'offers', 'about', 'blog', 'legal', 'privacy', 'post' ) as $base ) {
+		foreach ( array( 'home', 'offers', 'about', 'blog', 'legal', 'privacy', 'post', 'post2' ) as $base ) {
 			pll_save_post_translations(
 				array(
 					'de' => $ids[ "{$base}-de" ],
@@ -231,7 +239,8 @@ function ara_run_import( $overwrite = false ) {
 			)
 		);
 		// each language gets its own copy of the article picture, so each keeps its own alt text
-		$img = 'de' === $info['lang'] ? ( $media[ $info['image'] ] ?? 0 ) : ara_import_media( $dir . '/media/' . $info['image'], $info['image'] . '#' . $info['lang'] );
+		// (an article whose picture is not there yet keeps the one set in WordPress, or none)
+		$img = empty( $info['image'] ) || ! file_exists( $dir . '/media/' . $info['image'] ) ? 0 : ( 'de' === $info['lang'] ? ( $media[ $info['image'] ] ?? 0 ) : ara_import_media( $dir . '/media/' . $info['image'], $info['image'] . '#' . $info['lang'] ) );
 		if ( $img ) {
 			set_post_thumbnail( $id, $img );
 			update_post_meta( $img, '_wp_attachment_image_alt', $info['alt'] );
@@ -370,7 +379,7 @@ function ara_import_find( $key, $type ) {
 	$q = get_posts(
 		array(
 			'post_type'      => $type,
-			'post_status'    => array( 'publish', 'draft', 'private', 'pending' ),
+			'post_status'    => array( 'publish', 'future', 'draft', 'private', 'pending' ),
 			'meta_key'       => '_ara_key', // phpcs:ignore WordPress.DB.SlowDBQuery
 			'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
 			'fields'         => 'ids',

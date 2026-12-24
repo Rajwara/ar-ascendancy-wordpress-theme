@@ -111,6 +111,11 @@ Writing blog articles:
 
 ## 4. For developers
 
+Changes in 1.3.9: second blog article (DE/EN), "Zwischen zwei Realitäten" / "Between two realities", with its SEO title,
+description and focus keyword, scheduled for Friday 25 Dec 2026, 14:00 (site time zone); WordPress publishes it then by
+itself. Its photo follows (the importer leaves articles without a photo file alone). Design buttons inside articles keep
+their own colours. Run A.R. Setup once (no "overwrite" needed: new articles are always created).
+
 Changes in 1.3.8: Google Search Console verification without uploading a file: the site answers
 /googleae0531594a06921d.html (only that name) with Google's verification line, also behind the Coming Soon page.
 

@@ -103,6 +103,32 @@
       "alt": "Calm interior in warm light",
       "words": 776,
       "excerpt": "You come back after a week or two and are exhausted again after your vacation. Hello, post-holiday syndrome. But perhaps it is not because you hadn’t rested properly on vacation."
+    },
+    "post2-de": {
+      "key": "post2-de",
+      "lang": "de",
+      "title": "Zwischen zwei Realitäten: Berufliche Veränderung, bevor das Neue sichtbar ist",
+      "description": "Du verlässt das Vertraute, bevor das Neue sichtbar ist? Warum das Dazwischen einer beruflichen Veränderung so unangenehm ist und was dir Halt gibt.",
+      "seoTitle": "Berufliche Veränderung: Zwischen zwei Realitäten",
+      "focus": "berufliche Veränderung",
+      "image": "",
+      "alt": "Alina Rogall über berufliche Veränderung und Neuanfang",
+      "publish": "2026-12-25 14:00:00",
+      "words": 1269,
+      "excerpt": "Ich weiß, wie es ist, eine vertraute Realität zu verlassen, bevor die nächste vollständig sichtbar ist. Es gibt Phasen im Leben, in denen du erkennst, dass das Leben, das du dir aufgebaut hast, nicht mehr widerspiegelt, wer du bist oder wohin du möchtest."
+    },
+    "post2-en": {
+      "key": "post2-en",
+      "lang": "en",
+      "title": "Between two realities: a career transition before the new is visible",
+      "description": "Leaving the familiar before the new is visible feels uncertain. Why the in-between of a career transition is so hard, and what to hold on to.",
+      "seoTitle": "Career Transition: Living Between Two Realities",
+      "focus": "career transition",
+      "image": "",
+      "alt": "Alina Rogall on career transition and new beginnings",
+      "publish": "2026-12-25 14:00:00",
+      "words": 1226,
+      "excerpt": "I know what it’s like to leave a familiar reality before the next one is fully visible. There are periods in life when you realise that the life you have built no longer reflects who you are or where you want to go."
     }
   },
   "blogs": {

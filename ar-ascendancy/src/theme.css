@@ -2482,3 +2482,9 @@ main[lang="de"] .legal h3, main[lang="de"] .legal h4 { hyphens: auto; }
   .cta-card > .haltung-bg.on-band + div { gap: 1.25rem; padding-top: calc(var(--cw) * 0.25); padding-bottom: 2rem; }
   .cta-card > .haltung-bg.on-band + div .display { font-size: clamp(1.4rem, calc(var(--cw) * 0.075), 2.15rem); }
 }
+
+/* Design buttons inside an article (e.g. "Kostenfreies Erstgespräch buchen"): the article's link colour and
+   underline must not reach them, so they look exactly like the same buttons on the other pages */
+.post-body a.btn { text-decoration: none; color: var(--color-brown); }
+.post-body a.btn-solid { color: var(--color-cream); }
+.post-body a.btn:hover, .post-body a.btn:focus-visible { color: var(--color-cream); }
